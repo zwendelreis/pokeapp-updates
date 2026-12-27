@@ -136,7 +136,7 @@
   }
   if(total){section('Adições recentes','Ver todas ›',go(Hub.url('smart')+'&rule=recent'));
   const strip=el('div',undefined,'strip50');panel.append(strip);
-  for(const k of keys.slice(0,6)){
+  for(const k of keys.slice(0,8)){
     const link=el('a');link.href=Hub.url('card',k);link.setAttribute('aria-label',Hub.family.get(k)?.name||k);const thumb=art(k),caption=el('strong',Hub.family.get(k)?.name||k);
     link.append(thumb,caption);strip.append(link);
     Poke.catalog().then(()=>{if(link.isConnected){const name=catalogueCard(k)?.name||caption.textContent;caption.textContent=name;link.setAttribute('aria-label',name)}}).catch(()=>{})

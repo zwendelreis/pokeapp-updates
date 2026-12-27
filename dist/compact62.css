@@ -113,3 +113,25 @@ html.v41.dark.prisma35 body .preview65:after{
 }
 html.v41.dark.prisma35 body #gallery50 .frame65 .spot64{background:var(--paper41)!important}
 html.v41.prisma35:not(.dark),html.v41.prisma35:not(.dark) body{--paper41:#f6f7fa}
+
+/* Galeria de adições recentes */
+html.v41.prisma35 body.home50 #gallery50 .strip50{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:12px 9px!important;
+ overflow:visible!important;padding:0!important;scroll-snap-type:none!important
+}
+html.v41.prisma35 body.home50 #gallery50 .strip50 a{
+ min-width:0;display:block!important;overflow:hidden;border-radius:7px;
+ background:transparent!important;min-height:0!important
+}
+html.v41.prisma35 body.home50 #gallery50 .strip50 img{
+ width:100%!important;height:auto!important;aspect-ratio:0.717;object-fit:contain;
+ display:block;border-radius:6px
+}
+html.v41.prisma35 body.home50 #gallery50 .strip50 a strong{
+ display:none!important
+}
+@media(min-width:600px){
+ html.v41.prisma35 body.home50 #gallery50 .strip50{gap:14px!important}
+}
+html.v41.prisma35 body.home50 #gallery50 .strip50 img[hidden]{display:none!important}
