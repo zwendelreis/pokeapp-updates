@@ -87,3 +87,10 @@ html.v41.dark.prisma35 body.home50{--paper41:#0b0b13;--panel41:#161621;--sub42:#
 html.v41.prisma35 body.home50 #gallery50 .strip50{grid-auto-columns:calc((100% - 20px)/3)!important;gap:10px!important}
 html.v41.prisma35 body.home50 #gallery50 .frame65{margin:6px 0 15px}
 html.v41.prisma35 body.home50 #gallery50 .strip50 strong{font-size:11px!important}
+ 
+#gallery50 .top66 h1.logo6{display:flex;align-items:center;gap:8px;margin:0 auto 0 0;min-width:0;font:700 18px Manrope42,sans-serif;color:var(--fg41)}
+#gallery50 .top66 h1 span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#gallery50 .top66 svg{flex:none}
+html.v41.prisma35 body #gallery50 .top66 button.gear66{display:grid;place-items:center;width:44px;height:44px;padding:0!important;border:none!important;background:transparent!important;color:var(--fg41)!important;border-radius:50%}
+#gallery50 .gear66 svg{width:21px;height:21px}
+#gallery50 .gear66:active{opacity:.55}

@@ -109,21 +109,22 @@
  }
  function draw(){
   panel.replaceChildren();
-  const p=Hub.progress(),meta=new Map(p.details),date=prefs.dates23||{},albums=Poke.all(),seen=new Set(p.owned);
+  const p=Hub.progress(),meta=new Map(p.details),date=prefs.dates23||{};
   let total=0,value=0,missing=0;
   for(const k of p.owned){
     const n=Number(meta.get(k)?.quantity)||1,c=amount(k);
     total+=n;if(c>0)value+=c*n;else missing+=n
   }
   const keys=total?[...p.owned].reverse().sort((a,b)=>(date[b]||'').localeCompare(date[a]||'')):deck;
-  const top=el('div',undefined,'line50'),profile=action('',()=>{
-   const d=Hub.sheet('Perfil e ajustes');
-   for(const [t,f] of [['Personalizar perfil',()=>configure()],['Aparência',style],['Backup e restauração',go('meus-albuns.html#backup')],['Verificar atualizações',()=>window.AndroidAlbum?.checkUpdates63?.()],['Histórico de versões',()=>window.AndroidAlbum?.releases63?.()],['Configurações',Studio.settings],['Todas as ferramentas',Hub.menu]])d.append(action(t,()=>{d.close();f()}))
-  },'avatar6');
-  profile.setAttribute('aria-label','Perfil e ajustes');
+  const top=el('div',undefined,'line50 top66'),profile=action('',()=>configure(),'avatar6');
+  profile.setAttribute('aria-label','Personalizar perfil');
+  const gear=action('',openTools,'gear66');
+  gear.setAttribute('aria-label','Ferramentas e ajustes');
+  gear.setAttribute('aria-haspopup','dialog');
+  gear.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m9.5 2-.6 2.5-1.8 1-2.5-.7-2.4 4.3 1.8 1.8v2.2l-1.8 1.8 2.4 4.3 2.5-.7 1.8 1 .6 2.5h5l.6-2.5 1.8-1 2.5.7 2.4-4.3-1.8-1.8v-2.2l1.8-1.8-2.4-4.3-2.5.7-1.8-1-.6-2.5Z"/><circle cx="12" cy="12" r="3.5"/></svg>';
   const avatar=new Image();avatar.src=portrait(prefs.actor50||25);avatar.alt='';profile.append(avatar);
-  const logo=action(prefs.name50?'Coleção de '+prefs.name50:'Minha coleção',Hub.menu,'logo6');
-  logo.prepend(Evolution.icon('cards'));top.append(logo,profile);panel.append(top);
+  const logo=el('h1',undefined,'logo6');logo.append(el('span',prefs.name50?'Coleção de '+prefs.name50:'Minha coleção'));
+  logo.prepend(Evolution.icon('cards'));top.append(logo,gear,profile);panel.append(top);
   spotlight(total?keys[0]:null);
   const row=el('div',undefined,'quick6');
   for(const [label,n,fn] of [['Cartas',total,go(Hub.url('inventory'))],['Únicas',p.owned.length,go(Hub.url('inventory'))],['Desejos',p.wanted.length,go(Hub.url('wanted'))]]){
@@ -140,29 +141,31 @@
     link.append(thumb,caption);strip.append(link);
     Poke.catalog().then(()=>{if(link.isConnected){const name=catalogueCard(k)?.name||caption.textContent;caption.textContent=name;link.setAttribute('aria-label',name)}}).catch(()=>{})
   }
-  }else{panel.append(el('p','Já tem uma coleção? Restaure o backup pelo perfil.','empty61'));}
-  section('Fichários','Ver todos ›',go('meus-albuns.html'));
-  const shelf=el('div',undefined,'shelf6');panel.append(shelf);
-  for(const album of albums.filter(a=>a.id!==Poke.family)){
-    const wrap=el('div'),b=action('',go(Poke.url(album.id))),img=prefs.covers50?.[album.id],text=el('span'),meter=el('progress');
-    meter.max=album.cards.length||1;meter.value=album.cards.filter(k=>seen.has(k)).length;
-    text.append(el('strong',album.name),el('small',meter.value+' de '+album.cards.length),meter);
-    const im=img||!album.cards.length?new Image():art(album.cover?.featured?.[0]||album.cards[0]);
-    if(img||!album.cards.length)im.src=portrait(img||25);
-    b.append(im,text);wrap.append(b,action('Capa',()=>configure(album)));shelf.append(wrap)
+  }else{panel.append(el('p','Já tem uma coleção? Use a engrenagem para restaurar seu backup.','empty61'));}
+  function openTools(){
+    const d=Hub.sheet('Ferramentas e ajustes');
+    function item(label,fn){d.append(action(label,()=>{d.close();fn()}))}
+    if(total){
+      item('Galeria',()=>Next32.gallery(keys));
+      item('Valor e histórico',showValue);
+      item('Resumo da coleção',go('index.html?focus=all#stats'));
+    }
+    item('Listas e trocas',showLists);
+    item('Backup e restauração',go('meus-albuns.html#backup'));
+    item('Aparência',style);
+    item('Configurações',Studio.settings);
+    item('Verificar atualizações',()=>window.AndroidAlbum?.checkUpdates63?.());
+    item('Histórico de versões',()=>window.AndroidAlbum?.releases63?.());
+    item('Mais ferramentas',Hub.menu);
   }
-  shelf.append(action('Criar fichário',go('meus-albuns.html?novo=1'),'new6'));
-  if(!total)return; section('Ferramentas','Resumo ›',go('index.html?focus=all#stats'));
-  const tools=el('div',undefined,'tools6');
-  for(const [label,fn] of [['Galeria',()=>Next32.gallery(keys)],['Listas e trocas',showLists],['Backup',go('meus-albuns.html#backup')],['Valor e histórico',()=>{
+  function showValue(){
     const d=Hub.sheet('Valor da coleção');
     d.append(el('h2',currency.format(value/100)),el('p','Estimativa local por cópia · '+missing+' sem cotação. Abra uma carta para ver o histórico em Mercado.'));
     const sorted=[...p.owned].sort((a,b)=>amount(b)-amount(a));let pos=0;
     const next=action('Mais cartas',page);function page(){next.remove();for(const k of sorted.slice(pos,pos+20)){
       const b=action((Hub.family.get(k)?.name||k)+' · '+(amount(k)?currency.format(amount(k)/100):'Sem preço'),go(Hub.url('card',k)));d.append(b)
     }pos+=20;if(pos<sorted.length)d.append(next)}page()
-  }],['Aparência',style]])tools.append(action(label,fn));
-  panel.append(tools)
+  }
  }
  document.addEventListener('DOMContentLoaded',()=>{
    if(document.getElementById('layoutBtn')&&['inventory','trade','orders','smart'].includes(Desk.view))document.body.classList.add('virtual62');
