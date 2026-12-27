@@ -1,0 +1,102 @@
+body{--wash22:var(--paper,var(--panel));-webkit-tap-highlight-color:transparent}
+body :is(button,.picture,a){touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body :is(#grid,#catalogGrid){touch-action:pan-y}
+#grid img,#catalogGrid img{-webkit-user-drag:none}
+body:has(dialog[open]){overflow:hidden}
+#actions22,.feedback22{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;margin:auto;width:min(94%,480px);padding:6px;display:flex;gap:3px;justify-content:space-between;align-items:center;z-index:9;background:var(--wash22);border:1px solid var(--line);box-shadow:0 8px 32px #10062740;border-radius:21px}
+#actions22[hidden],body:has(dialog[open]) #actions22,body.locked #actions22,body #batch:not(dialog),.binder-share,body #builder.browsing22 .save-selection{display:none!important}
+#actions22 button,.feedback22 button{font:700 clamp(12px,3.5vw,15px) Nunito;padding:4px 6px;background:none;color:var(--vc);border:none;min-height:48px;border-radius:15px}
+#actions22 button:first-child{background:var(--soft);color:var(--ink);min-width:45px}
+#actions22 button:last-child{background:#6841ae;color:white;padding-inline:10px}
+#actions22 button:disabled{opacity:.5}
+.feedback22{bottom:calc(98px + env(safe-area-inset-bottom));background:#312943;color:white;padding:2px 10px 2px 15px;z-index:40;font:700 .91rem Nunito;min-height:48px;touch-action:pan-y;width:fit-content;max-width:min(94%,440px);gap:12px;user-select:none}
+.feedback22 button{color:#e1c4ff;flex-shrink:0}
+body:not(.choosing22):has(#layoutBtn) .feedback22, body:not(.choosing22):has(#builder.browsing22:not([hidden])) .feedback22{bottom:calc(14px + env(safe-area-inset-bottom))}
+.dark .feedback22{background:#392e4a;border-color:#625470}
+.choosing22 main{padding-bottom:126px}
+.smart22,.bookmark22{min-height:48px;border:0;border-radius:16px;color:var(--vc);background:var(--soft);width:100%;font:700 .94rem Nunito;margin:8px 0;text-align:left;padding:10px 16px}
+body .bookmark22{margin:0 0 6px;min-height:42px;background:none;padding:2px 0;font-size:.85rem}
+body #peek22>img{width:min(59%,28vh);aspect-ratio:63/88;display:block;margin:8px auto;border-radius:6%;box-shadow:0 6px 18px #150d2940}
+#peek22>p{white-space:pre-line;text-align:center}
+body #peek22>button:first-of-type{background:#7047b9;color:#fff;text-align:center}
+body .hubSheet .modes22{display:flex;gap:3px;padding:3px;border-radius:16px;background:var(--bg);margin:4px 0 15px}
+body .hubSheet.layoutPanel .modes22>button{margin:0;padding:5px 7px;text-align:center;flex:auto;font-size:.85rem;width:auto}
+body .hubSheet.layoutPanel .modes22>button[aria-pressed=true]{background:var(--soft);color:var(--vc)}
+#grid .meta22,#catalogGrid .meta22{display:none}
+body[data-mode=full] :is(#grid,#catalogGrid) .card .meta22{display:flex;flex-direction:column;gap:2px;margin:7px 0;color:var(--ink);text-align:left;font:400 .79rem/1.32 Nunito;overflow-wrap:anywhere;white-space:pre-line}
+body[data-mode=full] .meta22 small{font-size:.74rem;color:var(--muted)}
+body[data-mode=full] .meta22 strong{color:var(--vc)}
+body[data-mode=full] #grid button.card{aspect-ratio:auto;box-shadow:none;background:none;align-self:start}
+body[data-mode=full] #grid button.card img{aspect-ratio:63/88;height:auto}
+body[data-mode=full] #grid button.card>span{bottom:auto;top:3px}
+body[data-mode=art] #grid .card:not([aria-pressed])>:is(span,small,b,.trackLabel,.variantLabel),body[data-mode=art] #grid article.card:not(.reserved)::after,body[data-mode=art] #catalogGrid .card label span,body[data-mode=full] #catalogGrid .card label span,#catalogGrid .card>p{display:none!important}
+body[data-mode=art] #grid .card:not(.reserved) img{filter:none!important;opacity:1!important}
+body #builder.browsing22 .catalog-card-actions,body:not(.choosing22) #builder.browsing22 #catalogGrid input{display:none!important}
+body #builder:not(.browsing22) #catalogGrid .catalog-card-actions button:first-child{display:none}
+body #builder:not(.browsing22) #catalogGrid .cardMenu{position:static;width:100%;min-height:40px;border-radius:11px;color:var(--vc);background:var(--soft)}
+#catalogGrid .card label{cursor:pointer}
+#catalogGrid .card label:has(input:checked) .picture{outline-offset:-3px}
+#catalogGrid .picture,#grid .picture{background:linear-gradient(120deg,var(--soft),var(--bg),var(--soft));background-size:200% 100%}
+body #cardActions .remove22{order:20;color:#ab364b;background:transparent;grid-column:1/-1}
+.dark #cardActions .remove22{color:#ffadbb}
+.return22{position:fixed;transform-origin:top left;pointer-events:none;z-index:100;border-radius:5%}
+body #filters button,body .toolbar>button,body #binderHome.gridChip,body #density.gridChip,body #catalogDensity.gridChip{min-height:48px}
+body #filters{gap:0}
+body #filters button{padding-inline:clamp(6px,2vw,13px)}
+body .toolbar>button{min-width:42px}
+body #discard22{font-size:.78rem;color:var(--muted);padding:4px 7px;background:transparent}
+body #builderTitle{font-size:1.14rem}
+body .hubSheet .vTabs button{min-width:90px}
+body .hubSheet .vCount input{width:68px}
+body .hubSheet .vCount button{width:45px}
+body .hubSheet .vBody button{margin:3px 0}
+@media(max-width:355px){body .toolbar>button{min-width:35px;width:36px}body #filters button{font-size:.8rem}#actions22 button{padding-inline:4px}body .hubSheet.layoutPanel .modes22>button{font-size:.77rem}}
+@media(prefers-reduced-motion:no-preference){
+body .toolbar,body header{transition:transform .2s ease}
+body.reading22:not(.locked):not(:has(dialog[open])) :is(.toolbar,header){transform:translateY(-110%)}
+#actions22,.feedback22,body .hubSheet[open]{animation:lift22 .18s ease-out}
+@keyframes lift22{from{opacity:.3;transform:translateY(22px)}}
+body button:active{opacity:.78}
+}
+body[data-mode=full] #grid button.card img{position:static;border-radius:6%}
+body[data-mode=full] #grid .meta22 span{position:static;display:block;border:none;border-radius:0;color:var(--muted);background:none;width:auto;height:auto;font-size:.77rem}
+body #peek22>img{height:auto}
+#peek22 .hubHead h2{font-size:1.1rem}
+#peek22 p{margin-block:6px}
+body #peek22>button{margin:5px 0;text-align:center}
+body #peek22>button:nth-of-type(2),body #peek22>button:nth-of-type(3){display:inline-block;vertical-align:middle;width:49%;font-size:.82rem;min-height:52px;padding:6px}
+body #peek22>button:nth-of-type(2){margin-right:2%}
+#catalogGrid .picture:not(:has(img)){padding:5px;display:grid;place-items:center;text-align:center;font:700 .78rem Nunito;color:var(--muted);overflow-wrap:anywhere}
+body #grid .meta22,body #catalogGrid .meta22{min-width:0;width:100%}
+body #grid .meta22 small{white-space:pre-line}
+#actions22 button:first-child{max-width:29%;overflow-wrap:normal}
+body[data-mode=full] #grid[data-layout^="5"] .meta22,body[data-mode=full] #catalogGrid[data-layout^="5"] .meta22{font-size:.69rem}
+body[data-mode=full] :is(#grid,#catalogGrid)[data-layout^="5"] .meta22 small{font-size:.65rem}
+body #shelfHome .smart22{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:.95rem;margin-top:10px;background:var(--soft)}
+.smart22:after{content:"›";font-size:1.35rem}
+body #shelfHome .screenTitle{flex-wrap:wrap;gap:7px}
+body #newAlbum{min-height:48px}
+body #catalogGrid .picture.loading22{animation:pulse22 1.7s ease-in-out infinite alternate}
+@keyframes pulse22{to{background-position:100% 0}}
+body[data-mode=full] #grid button.card .vBadge{top:32px}
+body #catalogGrid .card .meta22{cursor:pointer}
+body .hint22{color:var(--muted);font:400 .84rem/1.45 Nunito;margin:6px 0 10px}
+body #catalogGrid .empty22{grid-column:1/-1;padding:34px 15px;text-align:center;color:var(--muted)}
+body #mark22{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+body #mark22:after{content:"›";font-size:1.35rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body #grid .masked22{outline:none;box-shadow:inset 0 0 0 1px var(--line);background:var(--soft);opacity:.38}
+body #grid .masked22::after{content:'·';color:var(--muted);font-size:1.4rem}
+body #grid .manual .reserve{min-width:38px;min-height:38px}
+body .hubSheet .vTabs button{max-width:90%;overflow-wrap:anywhere;white-space:normal}
+body .hubSheet .vTabs{align-items:stretch}
+body #shelfHome #browseCatalog{margin-bottom:2px}
+
+body #actions22:has(.ownBatch70){display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr));gap:4px}
+body #actions22:has(.ownBatch70)[hidden],body:has(dialog[open]) #actions22:has(.ownBatch70),body.locked #actions22:has(.ownBatch70){display:none!important}
+body #actions22 .ownBatch70{grid-column:span 2;background:var(--vc);color:var(--on);font-weight:750}
+body #actions22 .compare32{grid-column:auto!important}
+body #actions22 button:last-child{background:none;color:var(--vc)}
+body .bulkField70{display:grid;gap:5px;margin:10px 0;font-size:14px}
+body .bulkField70 :is(select,input){width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;color:inherit;background:var(--panel)}
+body .hubSheet button.bulkConfirm70{background:var(--vc);color:var(--on)}

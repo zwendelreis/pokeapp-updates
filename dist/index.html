@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR" class="v41"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pokeapp</title>
+<meta name="theme-color" content="#f5f6fc"><link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="variants.css"><script src="variants.js"></script><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="native-ui.css"><script src="native-ui.js"></script><link rel="stylesheet" href="flow.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="poke.css"><link rel="stylesheet" href="next32.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="refine.css"><link rel="stylesheet" href="prisma.css"><link rel="stylesheet" href="museu.css"><link rel="stylesheet" href="tipografia.css"><link rel="stylesheet" href="evolution.css"><link rel="stylesheet" href="prism40.css"><link rel="stylesheet" href="prisma41.css"><link rel="stylesheet" href="controls.css"><link rel="stylesheet" href="refinado42.css"><link rel="stylesheet" href="gallery50.css"><link rel="stylesheet" href="compact62.css"><script src="boot.js"></script><body><main>
+<header><h1>Eevee e evoluções</h1><button id="moreHub" aria-label="Minha coleção"><svg viewBox="0 0 24 24" class="dots411" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button><div class="switch">
+<button aria-label="Modo claro" id="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<button aria-label="Modo noturno" id="night"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+</div></header>
+<section class="cover">
+<img src="art/binder-vignette.webp" alt="">
+<div><strong id="count"></strong> <span>de 411 cartas</span></div>
+<div class="track"><div id="fill"></div></div>
+<div class="caption24"><b id="percent24"></b><span id="missing"></span></div><svg class="twinkle24" viewBox="0 0 70 45" aria-hidden="true"><path d="M12 15Q13 26 22 27Q13 28 12 39Q11 28 2 27Q11 26 12 15M27 5Q28 11 33 12Q28 13 27 19Q26 13 21 12Q26 11 27 5M58 29Q59 33 63 34Q59 35 58 40Q57 35 53 34Q57 33 58 29"/></svg>
+</section>
+<div class="toolbar">
+<div id="filters"><button>Todas</button><button>Tenho</button><button>Faltam</button></div>
+<button id="binderHome" aria-label="Abrir fichário e filtros"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16m6-16v16M3 12h18"/></svg></button><button id="selectCards" aria-label="Selecionar cartas"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg></button><button id="sort" aria-label="Ordenar cartas"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h13M3 18h8"/></svg></button>
+</div>
+<section id="search" hidden><input type="search" placeholder="Nome, número ou ilustrador" aria-label="Buscar carta"></section>
+<div id="grid"></div><div id="homePages" hidden><button id="prevHome" aria-label="Página anterior">‹</button><button id="homeJump"></button><button id="nextHome" aria-label="Próxima página">›</button></div>
+<p id="empty" hidden>Nenhuma carta encontrada.</p>
+<section id="stats" hidden></section>
+<div id="batch" hidden><button id="cancelBatch">Cancelar</button><button id="sendBatch">Compartilhar</button></div><nav>
+<button data-view="album"><svg data-icon41="Início" class="tab381" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h6.3m6.4 0h6.3"/><circle cx="12" cy="12" r="3.2"/></svg>Início</button>
+<a href="meus-albuns.html"><svg data-icon41="Álbuns" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg> Álbuns</a><button data-view="search"><svg data-icon41="Buscar" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> Buscar</button>
+<button data-view="wanted"><svg data-icon41="Desejos" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg> Desejos</button>
+<button data-view="stats"><svg data-icon41="Progresso" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg> Progresso</button>
+</nav>
+</main><div id="shade" hidden></div><section class="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden id="order"><h2>Ordenar por</h2><div id="options"></div><button class="close">Cancelar</button></section>
+<section class="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden id="detail"><button class="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" class="close411"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button id="singleShare" aria-label="Compartilhar carta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg></button><img alt=""><h2></h2><p></p><div class="secondary412"><button id="organize23">Organizar</button><button id="flow"></button></div><button id="quote"><strong></strong><span>Editar cotação</span></button><div class="actions"><button id="own"></button><button id="wish"></button></div></section>
+<section class="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden id="editor">
+<button class="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" class="close411"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<h2></h2><p id="identity"></p>
+<section id="copy">
+<div id="variantForm"></div></section>
+<section id="pricing">
+<p id="baseline"></p>
+<label for="amount">Menor oferta NM · R$</label>
+<input id="amount" inputmode="decimal" placeholder="Digite ou cole o preço" autocomplete="off">
+<p id="feedback" role="status"></p>
+<a id="link" target="_self" rel="noopener noreferrer"></a>
+</section>
+<div class="actions"><button id="remove"></button><button id="commit">Salvar</button></div>
+</section><section class="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden id="collectionShare" aria-labelledby="collectionShareTitle">
+      <button class="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" class="close411"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="collectionShareTitle">Compartilhar cartas</h2>
+      <div class="filter-actions" id="sharePartNav" hidden><button id="sharePartPrev" type="button">Anterior</button><span id="sharePartLabel"></span><button id="sharePartNext" type="button">Próxima</button></div>
+      <canvas id="collectionShareImage" aria-label="Prévia da imagem a compartilhar" hidden></canvas>
+      <p id="collectionShareStatus" role="status"></p>
+      <label>Legenda<textarea id="collectionShareCaption" rows="4" maxlength="1000"></textarea></label>
+      <button id="collectionShareSend" type="button">Escolher aplicativo</button>
+    <div id="fallback" hidden><button id="copyText">Copiar legenda</button><a id="download" download="cartas.jpg">Salvar imagem</a></div></section><script src="data.js?v=3"></script><script src="mapping.js"></script><script src="icons31.js"></script><script src="shared.js"></script><script src="poke.js"></script><script src="flow.js"></script><script src="liga-nm.js"></script><script src="quote-history.js"></script><script src="liga-data.js"></script><script src="liga-links.js"></script><script src="price-reference-data.js"></script><script src="price-reference.js"></script><script src="next32.js"></script><script src="artists34.js"></script><script src="atelier.js"></script><script src="refine.js"></script><script src="prisma.js"></script><script src="prisma41.js"></script><script src="museu.js"></script><script src="pdf36.js"></script><script src="art40.js"></script><script src="prism40.js"></script><script src="evolution.js"></script><script src="studio.js"></script><script src="family-dates.js"></script><script src="app.js?v=3"></script><script src="species50.js"></script><script src="gallery50.js"></script></body></html>
