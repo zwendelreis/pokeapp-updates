@@ -1,0 +1,25 @@
+name: Publicar Pokeapp 6.7.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-670.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Baixar a base assinada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v6.3.0 --pattern Pokeapp_6.3.0.apk
+      - name: Restaurar e validar os dois hashes SHA-256
+        run: python3 release67/restore.py
+      - name: Publicar o APK verificado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v6.7.0 Pokeapp_6.7.0.apk --target "$GITHUB_SHA" --title "Pokeapp 6.7.0 · Atualização pelo aplicativo" --notes-file release67/notes.md
