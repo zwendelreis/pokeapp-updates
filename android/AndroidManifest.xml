@@ -1,0 +1,45 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+ package="com.gustavocastro.albumevolves.beta" android:versionCode="63" android:versionName="6.8.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <application android:label="Pokeapp" android:icon="@drawable/prisma" android:theme="@style/AlbumTheme" android:allowBackup="false" android:usesCleartextTraffic="false">
+  <provider android:name=".SharedCardProvider" android:authorities="com.gustavocastro.albumevolves.beta.sharedcards" android:exported="false" android:grantUriPermissions="true"/>
+  <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden">
+  </activity>
+  <activity-alias android:name=".IconLilac" android:enabled="true" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/prisma">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconDex" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/pokedex">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconEevee" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/album_icon">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconRose" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/umbreon">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconBlue" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/mestra">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconClassic" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/classic">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconUltra" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/ultra">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconLuna" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/luna">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconEspeon" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/espeon">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconSylveon" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/sylveon">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconPikachu" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/pikachu">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+ </application>
+</manifest>

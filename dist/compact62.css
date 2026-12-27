@@ -94,3 +94,22 @@ html.v41.prisma35 body.home50 #gallery50 .strip50 strong{font-size:11px!importan
 html.v41.prisma35 body #gallery50 .top66 button.gear66{display:grid;place-items:center;width:44px;height:44px;padding:0!important;border:none!important;background:transparent!important;color:var(--fg41)!important;border-radius:50%}
 #gallery50 .gear66 svg{width:21px;height:21px}
 #gallery50 .gear66:active{opacity:.55}
+
+/* Fundo escuro e transição da vitrine */
+html.v41.dark{background-color:#0b0b13}
+html.v41.dark.prisma35,html.v41.dark.prisma35 body,
+html.v41.dark.prisma35 body.home50{--paper41:#0b0b13}
+html.v41.oled38.dark.prisma35,html.v41.oled38.dark.prisma35 body,
+html.v41.oled38.dark.prisma35 body.home50{--paper41:#000}
+html.v41.oled38.dark{background-color:#000}
+html.v41.dark.prisma35 body nav:not(.page-navigation){
+ background:#161621!important
+}
+html.v41.oled38.dark.prisma35 body nav:not(.page-navigation){background:#000!important}
+html.v41.dark.prisma35 body #gallery50 .frame65 .spot64:after,
+html.v41.dark.prisma35 body .preview65:after{
+ background:linear-gradient(180deg,transparent 38%,color-mix(in srgb,var(--paper41) 45%,transparent) 67%,var(--paper41) 100%),
+ linear-gradient(35deg,color-mix(in srgb,var(--paper41) 86%,transparent),transparent 60%)
+}
+html.v41.dark.prisma35 body #gallery50 .frame65 .spot64{background:var(--paper41)!important}
+html.v41.prisma35:not(.dark),html.v41.prisma35:not(.dark) body{--paper41:#f6f7fa}
