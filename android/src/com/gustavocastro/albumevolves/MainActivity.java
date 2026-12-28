@@ -468,28 +468,6 @@ public final class MainActivity extends Activity {
                 darkNative=dark;applyNativeTheme(darkNative,oledNative);
             }});
         }
-        private final String[] ICONS={"Lilac","Dex","Eevee","Rose","Blue","Classic","Ultra","Luna","Espeon","Sylveon","Pikachu","StackJade","StackCopper","StackIce","StackPrism","StackViolet","StackRose","StackOcean","StackForest","StackHoney"};
-        @JavascriptInterface public String currentIcon(){
-            android.content.pm.PackageManager pm=getPackageManager();
-            for(String key:ICONS){
-                android.content.ComponentName c=new android.content.ComponentName(MainActivity.this,getPackageName()+".Icon"+key);
-                if(pm.getComponentEnabledSetting(c)==android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED)return key;
-            }
-            return "Lilac";
-        }
-        @JavascriptInterface public void changeIcon(final String icon){
-            if(!java.util.Arrays.asList(ICONS).contains(icon))return;
-            runOnUiThread(new Runnable(){public void run(){
-                if(!localPage())return;
-                android.content.pm.PackageManager pm=getPackageManager();
-                try{
-                    pm.setComponentEnabledSetting(new android.content.ComponentName(MainActivity.this,getPackageName()+".Icon"+icon),1,1);
-                    for(String other:ICONS)if(!icon.equals(other))
-                       pm.setComponentEnabledSetting(new android.content.ComponentName(MainActivity.this,getPackageName()+".Icon"+other),2,1);
-                    web.evaluateJavascript("window.syncIcon31?.()", null);alert("Ícone atualizado. A tela inicial pode levar alguns segundos.");
-                }catch(RuntimeException e){alert("Não foi possível trocar o ícone.");}
-            }});
-        }
         @JavascriptInterface public void foilMode(final boolean enabled){
             runOnUiThread(new Runnable(){public void run(){foilWanted=enabled&&localPage();refreshTilt();}});
         }

@@ -6,7 +6,7 @@ html#stackRoot#stackRoot.v41.prisma35 body nav:not(.page-navigation) svg{width:1
 html#stackRoot#stackRoot.v41.prisma35 body nav:not(.page-navigation) :is([aria-current=page],[aria-selected=true],.active){box-shadow:inset 0 2px var(--lilac41)!important}
 html#stackRoot#stackRoot.v41.prisma35 body #gallery50 .top66{height:64px;gap:8px}
 html#stackRoot#stackRoot.v41.prisma35 body #gallery50 .top66 .avatar6{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;width:38px!important;height:44px!important;padding:0!important;display:grid;place-items:center}
-html#stackRoot#stackRoot.v41.prisma35 body #gallery50 .top66 .avatar6 img{width:27px!important;height:27px!important;border-radius:0!important;object-fit:contain}
+html#stackRoot#stackRoot.v41.prisma35 body #gallery50 .top66 .avatar6>svg{display:block!important;width:30px!important;height:30px!important;overflow:visible!important;stroke:none!important}
 html#stackRoot#stackRoot.v41.prisma35 body #gallery50 .top66 h1.logo6,html.v41.prisma35 body #shelfHome h1.brand35,html.v41.prisma35 body #builderTitle,html.v41.prisma35 body main>header h1,html.v41.prisma35 body .title72{font:665 18px Manrope42,sans-serif!important;letter-spacing:-.38px!important}
 html#stackRoot#stackRoot.v41.prisma35 body.home50 #gallery50 .frame65{margin:0!important}
 html#stackRoot#stackRoot.v41.prisma35 body.home50 #gallery50 .frame65 button.spot64,html.v41.prisma35 body .preview65{aspect-ratio:354/204!important;border-radius:15px!important}
@@ -160,8 +160,6 @@ html#stackRoot#stackRoot body .tones73 button,html#stackRoot#stackRoot body dial
 html#stackRoot#stackRoot body .tones73 button:before{content:'';width:15px;height:15px;border-radius:50%;background:var(--sample);flex:none;box-shadow:0 0 0 1px #0002}
 html#stackRoot#stackRoot body :is(.tones73,dialog.choices73)>button[aria-pressed=true]{border-color:var(--appTone)!important;background:var(--soft)!important;color:var(--appTone)!important}
 html#stackRoot#stackRoot body :is(.tones73,dialog.choices73)>button[aria-pressed=true]:after{content:'✓';margin-left:auto;font-weight:bold}
-html#stackRoot#stackRoot body .match73{display:flex!important;align-items:center;gap:10px;padding:10px 0;font-size:13px;color:var(--fg41)}
-html#stackRoot#stackRoot body .match73 input{width:20px;height:20px;accent-color:var(--appTone)}
 html#stackRoot#stackRoot body #collectionShare .editor72 select[hidden]{display:none!important}
 html#stackRoot#stackRoot body #collectionShare .editor72 button.pick73:after{content:'';width:6px;height:6px;margin-left:auto;border:solid var(--appTone);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);flex:none}
 html#stackRoot#stackRoot body #collectionShare .editor72 button.pick73:disabled{opacity:.55}

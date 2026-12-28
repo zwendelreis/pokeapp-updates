@@ -10,7 +10,6 @@ const StackShare=(()=>{
  const $=id=>document.getElementById(id);
  const fields=[['language','Idioma'],['condition','Condição'],['quantity','Quantidade por carta'],['value','Preço por carta (R$)'],['interest','Interesses de troca']];
  const allow=[[],['language','condition','value'],['language','condition','quantity','value'],['quantity','interest'],[]];
- const logo=new Image();
  const title=c=>[c.name+' '+(c.number||''),c.collection,c.requested].filter(Boolean).join(' · ');
  function defaultMode(cards){
   const q=new URLSearchParams(location.search),v=q.get('view');
@@ -52,7 +51,7 @@ const StackShare=(()=>{
   const caption=!raw&&one&&showName;
   const bottom=raw?16:(caption?177:64)+notes.length*43+(ratio>1.6?95:0);
   if(!raw){
-   if(logo.naturalWidth)ctx.drawImage(logo,70,mid-28,56,56);
+   Hub.drawBrand(ctx,70,mid-28,56);
    text(label,w-70,mid,35,color,560,750,'right');
    ctx.save();ctx.translate(w-70-ctx.measureText(label).width-54,mid-20);ctx.scale(1.65,1.65);
    ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(new Path2D(path));ctx.restore()
@@ -93,7 +92,6 @@ const StackShare=(()=>{
   canvas.before(panel);
   const mode=$('intent72'),style=$('style72'),format=$('format72'),name=panel.querySelector('.name72 input');
   mode.value=defaultMode(cards);
-  logo.src=Hub.brand();
   const controls=[mode,style,format].map(select=>{
    const label=select.parentNode,title=label.firstChild.textContent;
    const button=Hub.action('',()=>{
@@ -174,7 +172,6 @@ const StackShare=(()=>{
    if(legacy)$('fallback').hidden=true;
    canvas.hidden=true;status.textContent='Preparando imagens…';images=[];refresh();
    const loaded=await Promise.all(current.cards.map(photo));
-   if(logo.decode)await logo.decode().catch(()=>{});
    if(!active()||token!==id)return;
    if(loaded.some(i=>!i)){
     status.textContent='Imagens indisponíveis · '+current.cards.filter((_,i)=>!loaded[i]).map(title).join(', ');

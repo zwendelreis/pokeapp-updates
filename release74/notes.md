@@ -1,0 +1,3 @@
+- Aparência agora muda somente as cores e o símbolo dentro do Pokeapp. Trocar o tema não altera o atalho do Android.
+- Corrigido o símbolo quebrado ao lado de Minha coleção. Ele acompanha a cor do tema.
+- Ícone fixo do Android com cartas menta e branca, fundo azul-marinho e brilho dourado, inclusive para quem já tinha escolhido outro ícone.

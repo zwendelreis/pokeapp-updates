@@ -1,6 +1,14 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="100" android:viewportHeight="100">
-<group android:pivotX="50" android:pivotY="50" android:scaleX=".60" android:scaleY=".60">
-<group android:rotation="-16" android:pivotX="35" android:pivotY="44"><path android:strokeWidth="4.6" android:strokeColor="#B08AF8" android:pathData="M17 9H54Q62 9 62 17V71Q62 79 54 79H17Q9 79 9 71V17Q9 9 17 9Z"/></group>
-<group android:rotation="12" android:pivotX="63" android:pivotY="57"><path android:fillColor="#D1B4FF" android:pathData="M44 20H82Q91 20 91 29V85Q91 94 82 94H44Q35 94 35 85V29Q35 20 44 20Z"/></group>
-<path android:fillColor="#19162E" android:pathData="M63 42Q66 54 78 57Q66 60 63 72Q60 60 48 57Q60 54 63 42Z"/>
-</group></vector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="300" android:viewportHeight="300">
+    <group android:pivotX="150" android:pivotY="150" android:scaleX=".76" android:scaleY=".76">
+        <path android:fillColor="#41F4CE"
+            android:pathData="M85 222L50 91Q46 74 63 69L159 44Q177 40 182 57L185 70L139 62Q113 58 109 83Z"/>
+        <path android:fillColor="#FCFCFF"
+            android:pathData="M115 84Q118 65 136 68L234 84Q253 87 250 105L226 241Q223 260 205 257L107 242Q87 239 91 220Z"/>
+        <path android:fillColor="#0B1026"
+            android:pathData="M173 115C181 151 183 154 219 164C181 170 180 176 171 214C164 175 161 171 123 165C161 156 164 151 173 115Z"/>
+        <path android:fillColor="#FFC31A"
+            android:pathData="M214 92Q217 110 234 113Q217 116 214 134Q211 116 194 113Q211 110 214 92Z"/>
+    </group>
+</vector>

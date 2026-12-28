@@ -148,15 +148,35 @@ const Hub=(()=>{
     if(!prefs.history?.length)h.append(el('p','Suas próximas alterações aparecerão aqui.'))
   }),action('Configurações',Studio.settings),action('Linha do tempo',Studio.timeline),action('Backup e catálogo',()=>location.href='meus-albuns.html#backup'))
  }
- const palette=[["Lavanda", "#6042ac", "#c0b4ff", "Lilac"], ["Jade", "#006b60", "#91efca", "StackJade"], ["Cobre", "#964622", "#ffb083", "StackCopper"], ["Gelo", "#256580", "#addbff", "StackIce"], ["Prisma", "#4455bb", "#a4adff", "StackPrism"], ["Lilás", "#6841ae", "#da9fff", "StackViolet"], ["Rosa", "#a12c61", "#ffabd1", "StackRose"], ["Oceano", "#245aa1", "#72baff", "StackOcean"], ["Floresta", "#116655", "#99df94", "StackForest"], ["Mel", "#895412", "#fbd183", "StackHoney"]];
+ const palette=[["Lavanda", "#6042ac", "#c0b4ff"], ["Jade", "#006b60", "#91efca"], ["Cobre", "#964622", "#ffb083"], ["Gelo", "#256580", "#addbff"], ["Prisma", "#4455bb", "#a4adff"], ["Lilás", "#6841ae", "#da9fff"], ["Rosa", "#a12c61", "#ffabd1"], ["Oceano", "#245aa1", "#72baff"], ["Floresta", "#116655", "#99df94"], ["Mel", "#895412", "#fbd183"]];
  function selectedTone(){
    const old={'#b9afff':'Cobre','#91efca':'Jade','#c3bcff':'Lavanda','#addbff':'Gelo'};
    return palette.find(c=>c[1]===prefs.color?.[0])||palette.find(c=>c[0]===old[prefs.tone6])||palette[0]
  }
+ // Identical paths in the header and the exported canvas. No image request.
+ const mark74=[
+  'M19 80L4 22Q2 14 10 12L52 1Q60 -1 62 7L64 12L44 8Q32 6 30 18Z',
+  'M34 19Q35 10 43 12L85 19Q95 20 93 29L83 88Q82 97 73 95L30 88Q21 87 23 78Z M59 35Q62 53 80 56Q62 59 58 78Q55 59 37 56Q55 53 59 35Z',
+  'M77 23Q78 31 86 32Q78 33 77 42Q76 33 68 32Q76 31 77 23Z'
+ ];
  function brand(){
-   const [,light,dark]=selectedTone();
-   const svg=icons31[0][2].replace(/#dcc4ff|#bd9af8/gi,dark).replace(/#b08af8/gi,light);
-   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('viewBox','0 0 96 96');svg.setAttribute('aria-hidden','true');
+   mark74.forEach((data,i)=>{
+     const path=document.createElementNS(ns,'path');
+     path.setAttribute('d',data);path.setAttribute('fill-rule','evenodd');
+     path.style.fill=i===2?'var(--paper41)':'var(--appTone)';
+     path.style.opacity=i===0?'.72':'1';svg.append(path)
+   });
+   return svg
+ }
+ function drawBrand(ctx,x,y,size){
+   ctx.save();ctx.translate(x,y);ctx.scale(size/96,size/96);
+   mark74.forEach((data,i)=>{
+     ctx.fillStyle=i===2?'#101628':selectedTone()[2];ctx.globalAlpha=i===0 ? .72 : 1;
+     ctx.fill(new Path2D(data),'evenodd')
+   });
+   ctx.restore()
  }
  function paint(){
    const root=document.documentElement;
@@ -167,30 +187,18 @@ const Hub=(()=>{
    const [label,light,dark]=selectedTone();
    root.dataset.tone=label;root.toggleAttribute('data-custom35',true);
    root.style.setProperty('--dayAccent',light);root.style.setProperty('--nightAccent',dark);
-   document.querySelectorAll('.avatar6 img').forEach(img=>img.src=brand());
    document.querySelectorAll('.tones73 button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.tone===label))
- }
- function syncLauncher(key){
-   const host=window.AndroidAlbum;
-   if(host?.changeIcon && host.currentIcon?.()!==key)host.changeIcon(key)
  }
  function tones(d){
    const row=el('div',undefined,'tones73');
-   for(const [label,light,dark,key] of palette){
+   for(const [label,light,dark] of palette){
      const btn=action(label,()=>{
-       prefs.color=[light,dark];delete prefs.tone6;save();paint();
-       if(prefs.matchIcon73!==false)syncLauncher(key)
+       prefs.color=[light,dark];delete prefs.tone6;delete prefs.matchIcon73;save();paint();
      });
      btn.dataset.tone=label;btn.style.setProperty('--sample',dark);
      btn.setAttribute('aria-pressed',label===selectedTone()[0]);row.append(btn)
    }
    d.append(row);
-   if(window.AndroidAlbum?.changeIcon){
-     const label=el('label','Combinar ícone do Android com a cor','match73'),box=el('input');
-     box.type='checkbox';box.checked=prefs.matchIcon73!==false;
-     box.onchange=()=>{prefs.matchIcon73=box.checked;save();if(box.checked)syncLauncher(selectedTone()[3])};
-     label.prepend(box);d.append(label)
-   }
  }
  function fonts(){
    const d=sheet('Tipografia');
@@ -204,21 +212,9 @@ const Hub=(()=>{
    function update(){for(const b of row.children)b.setAttribute('aria-pressed',b.dataset.font===(prefs.type31||'prisma'))}
    update();d.append(row,action('Concluir',()=>d.close(),'primary30'))
  }
- function icons(){
-   const d=sheet('Ícone do aplicativo'),grid=el('div',undefined,'icons31');
-   const sync=()=>{const key=window.AndroidAlbum?.currentIcon?.()||'Lilac';for(const b of grid.children)b.setAttribute('aria-pressed',b.dataset.key===key)};
-   window.syncIcon31=sync;
-   d.addEventListener('close',()=>{if(window.syncIcon31===sync)delete window.syncIcon31},{once:true});
-   for(const [key,title,svg] of icons31){
-    const b=action('',()=>{prefs.matchIcon73=false;save();document.querySelectorAll('.match73 input').forEach(box=>box.checked=false);syncLauncher(key)});
-    b.dataset.key=key;b.innerHTML=svg;b.append(el('span',title));grid.append(b)
-   }
-   const auto=action('Usar a cor do aplicativo',()=>{prefs.matchIcon73=true;save();document.querySelectorAll('.match73 input').forEach(box=>box.checked=true);syncLauncher(selectedTone()[3]);d.close()});
-   sync();d.append(auto,el('p','Toque para aplicar o ícone na tela inicial do Android.'),grid)
- }
  function settings(){
   const d=sheet('Personalizar');
-  d.append(el('h3','Cor de destaque'));
+  d.append(el('h3','Tema do aplicativo'));
   tones(d);d.append(el('h3','Intensidade do efeito nas faltantes'));
   const range=el('input');range.type='range';range.max=80;range.value=prefs.fade??65;range.oninput=()=>{prefs.fade=+range.value;paint();save()};d.append(range);
   for(const [k,t] of [['clean','Ocultar símbolos das cartas'],['defaults','Novas cópias em português e NM'],['vibration','Vibrar ao registrar'],['split','Separar versões no fichário']]){
@@ -226,10 +222,9 @@ const Hub=(()=>{
   }
   d.append(el('h3','Pokémon favorito'));
   const star=el('input');star.placeholder='Nome para acesso rápido';star.value=prefs.favorite||'';star.maxLength=45;star.oninput=()=>{prefs.favorite=star.value.trim();save()};d.append(star);
-  if(window.AndroidAlbum?.changeIcon)d.append(action('Ícone do aplicativo',icons));
   d.append(action('Tela inicial',Poke.settings))
  }
  migrate();paint();
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- return {brand,tones,acquireMany,commit,family,key,read,put,prefs,progress,saveMain,homeFrom,save,mark,log,el,action,sheet,stage,decorate,url,menu,paint,settings,icons,fonts}
+ return {brand,drawBrand,tones,acquireMany,commit,family,key,read,put,prefs,progress,saveMain,homeFrom,save,mark,log,el,action,sheet,stage,decorate,url,menu,paint,settings,fonts}
 })();

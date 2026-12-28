@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
- package="com.gustavocastro.albumevolves.beta" android:versionCode="69" android:versionName="6.12.2">
+ package="com.gustavocastro.albumevolves.beta" android:versionCode="70" android:versionName="6.12.3">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
@@ -9,64 +9,65 @@
   <provider android:name=".SharedCardProvider" android:authorities="com.gustavocastro.albumevolves.beta.sharedcards" android:exported="false" android:grantUriPermissions="true"/>
   <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden">
   </activity>
+  <!-- Keep existing launcher shortcuts working after updating from any prior icon. -->
   <activity-alias android:name=".IconLilac" android:enabled="true" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackJade" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackjade">
+  <activity-alias android:name=".IconStackJade" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackCopper" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackcopper">
+  <activity-alias android:name=".IconStackCopper" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackIce" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackice">
+  <activity-alias android:name=".IconStackIce" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackPrism" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackprism">
+  <activity-alias android:name=".IconStackPrism" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackViolet" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackviolet">
+  <activity-alias android:name=".IconStackViolet" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackRose" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackrose">
+  <activity-alias android:name=".IconStackRose" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackOcean" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackocean">
+  <activity-alias android:name=".IconStackOcean" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackForest" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackforest">
+  <activity-alias android:name=".IconStackForest" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconStackHoney" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackhoney">
+  <activity-alias android:name=".IconStackHoney" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconDex" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/pokedex">
+  <activity-alias android:name=".IconDex" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconEevee" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/album_icon">
+  <activity-alias android:name=".IconEevee" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconRose" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/umbreon">
+  <activity-alias android:name=".IconRose" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconBlue" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/mestra">
+  <activity-alias android:name=".IconBlue" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconClassic" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/classic">
+  <activity-alias android:name=".IconClassic" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconUltra" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/ultra">
+  <activity-alias android:name=".IconUltra" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconLuna" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/luna">
+  <activity-alias android:name=".IconLuna" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconEspeon" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/espeon">
+  <activity-alias android:name=".IconEspeon" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconSylveon" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/sylveon">
+  <activity-alias android:name=".IconSylveon" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
-  <activity-alias android:name=".IconPikachu" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/pikachu">
+  <activity-alias android:name=".IconPikachu" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
  </application>
