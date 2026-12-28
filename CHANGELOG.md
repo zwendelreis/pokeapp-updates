@@ -2,6 +2,12 @@
 
 [Versões e downloads](https://github.com/zwendelreis/pokeapp-updates/releases)
 
+## 6.12.1 · Seleção compacta
+
+- Barra de seleção mais compacta, com compartilhamento por ícone.
+- Desejos e Comparar ficam em Mais. Comparar aparece ao selecionar duas ou três cartas.
+- Correção de palavras quebradas e alinhamento dos números no catálogo.
+
 ## 6.12.0 · Stack
 
 - Novo ícone e visual compacto nas cinco abas.

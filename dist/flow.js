@@ -136,7 +136,8 @@ const Flow=(()=>{
    bar.hidden=home?!selecting||view==='stats':book?!batchShareMode:!$('albumName').disabled||!n||$('builder').hidden;
    bar.firstChild.textContent='×  '+n;
    for(const b of [...bar.children].slice(1))b.disabled=!n;
-   bar.querySelector('.compare32').hidden=n<2||n>3;document.body.classList.toggle('choosing22',!bar.hidden)
+   bar.firstChild.setAttribute('aria-label','Cancelar seleção ('+n+')');
+   document.body.classList.toggle('choosing22',!bar.hidden)
  }
  function cancel(){
    if(home)selectMode(false);
@@ -181,7 +182,19 @@ const Flow=(()=>{
  }
  function makeBar(){
    const bar=el('div');bar.id='actions22';
-   bar.append(action('',cancel),action('Marcar Tenho',ownSelected,'ownBatch70'),action('Álbum',()=>add(ids())),action('Desejos',()=>wish(ids())),action('Comparar',()=>Next32.compare(ids()),'compare32'),action('Compartilhar',()=>$(home?'sendBatch':book?'batchShareOpen':'shareResults').click()));
+   const more=action('Mais',()=>{
+     const cards=ids(),d=sheet('Ações da seleção');
+     const option=(label,fn)=>d.append(action(label,()=>{d.close();fn(cards)}));
+     option('Desejos',wish);
+     if(cards.length===2||cards.length===3)option('Comparar',list=>Next32.compare(list));
+   });
+   more.setAttribute('aria-haspopup','dialog');
+   const share=action('',()=>$(home?'sendBatch':book?'batchShareOpen':'shareResults').click());
+   share.setAttribute('aria-label','Compartilhar');
+   share.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
+   const own=action('Tenho',ownSelected,'ownBatch70');
+   own.setAttribute('aria-label','Marcar Tenho');
+   bar.append(action('',cancel),own,action('Álbum',()=>add(ids())),more,share);
    bar.firstChild.setAttribute('aria-label','Cancelar seleção');document.body.append(bar);batch()
  }
  const modeKey=home?'@family':catalog?'@catalog':Poke.current;

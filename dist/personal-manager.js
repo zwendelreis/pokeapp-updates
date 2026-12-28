@@ -334,7 +334,7 @@ function renderResults() {Studio.filters();
     if(perPage>=16||catalogLayout.layout==='4x3'){name.setAttribute('aria-label',name.textContent);name.textContent=(have.has(card.id)?'✓ ':'')+card.number}
     if(perPage<16&&catalogLayout.layout!=='4x3'){
       const number=document.createElement('small');number.textContent=card.number;number.className='num72';
-      name.textContent=(have.has(card.id)?'✓ ':'')+card.name+' ';name.append(number)
+      const title=document.createElement('span');title.className='catalogTitle';title.textContent=(have.has(card.id)?'✓ ':'')+card.name;name.replaceChildren(title,number)
     }
     const set=document.createElement('p');set.textContent=[card.collection,card.imageLanguage&&`Imagem ${card.imageLanguage}`].filter(Boolean).join(' · ');
     box.addEventListener('change',()=>{

@@ -1,0 +1,3 @@
+- Barra de seleção mais compacta, com compartilhamento por ícone.
+- Desejos e Comparar ficam em Mais. Comparar aparece ao selecionar duas ou três cartas.
+- Correção de palavras quebradas e alinhamento dos números no catálogo.

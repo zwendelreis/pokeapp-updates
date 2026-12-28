@@ -1,0 +1,25 @@
+name: Publicar Pokeapp 6.12.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-6121.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Baixar a base assinada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v6.12.0 --pattern Pokeapp_6.12.0.apk
+      - name: Restaurar e verificar APK
+        run: python3 release721/restore.py
+      - name: Publicar APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v6.12.1 Pokeapp_6.12.1.apk --target "$GITHUB_SHA" --title "Pokeapp 6.12.1 · Seleção compacta" --notes-file release721/notes.md
