@@ -310,43 +310,13 @@ function shareUnavailable(card) {
   get('shareFallback').showModal();
 }
 
-async function shareCard(card, image) {
-  if(Desk.view==='trade'){
-    if(!Studio.offer(card.id,details.get(card.id)).length)return Flow.notify('Informe a quantidade disponível em Organizar.');
-    CollectionTools.openShare([card],setCatalogImage);return
-  }
-  const nativeShare = window.AndroidAlbum?.shareCard;
-  if (!nativeShare && (!navigator.share || !navigator.canShare)) {
-    shareUnavailable(card);
-    return;
-  }
-  try {
-    if (!image.complete) await image.decode();
-    if (!image.naturalWidth) throw new Error('Imagem ausente');
-    const caption = `${Hub.prefs.intro23||'Busco'} ${card.name} ${card.number} — ${card.collection}.`;
-    const filename = `${card.name}-${card.number}`.normalize('NFD')
-      .replace(/\p{Diacritic}/gu, '').replace(/[^a-zA-Z0-9-]+/g, '-').slice(0, 90) + '.jpg';
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    canvas.getContext('2d').drawImage(image, 0, 0);
-    const encoded = canvas.toDataURL('image/jpeg', .97).split(',')[1];
-    if (nativeShare) {
-      window.AndroidAlbum.shareCard(encoded, caption);
-      return;
-    }
-    const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-    const file = new File([bytes], filename, {type:'image/jpeg'});
-    if (navigator.canShare({files:[file]})) {
-      await navigator.share({files:[file], text:caption});
-      return;
-    }
-  } catch (error) {
-    if (error.name === 'AbortError') return;
-  }
-  shareUnavailable(card);
+function shareCard(card,image){
+ CollectionTools.openShare([card],(img,c)=>{
+   if(image?.naturalWidth){img.src=image.currentSrc||image.src;return true}
+   if(personal)return setCatalogImage(img,c,true);
+   img.src=imagePath(c);return true
+ })
 }
-
 function showDetail(card) {
   get('detailName').textContent = card.name;
   const detailImage = get('detailImage');
@@ -502,7 +472,7 @@ function renderCard(card) {
     article.append(label);
   }
   if(Desk.view==='wanted'){
-    article.append(Hub.el('small',Studio.priorities[Studio.priority[card.id]||0],'priority23'));
+    if(Studio.priority[card.id])article.append(Hub.el('small',Studio.priorities[Studio.priority[card.id]],'priority23'));
     const heart=Hub.action('',()=>{if(!Next32.lock()&&!batchShareMode)star.click()},'heart35');
     heart.innerHTML='<svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C-8 8 7-2 12 7C17-2 32 8 12 21Z"/></svg>';
     heart.setAttribute('aria-label','Retirar '+card.name+' '+card.number+' dos desejos');

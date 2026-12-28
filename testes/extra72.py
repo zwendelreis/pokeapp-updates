@@ -1,0 +1,56 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import http.server,threading,functools
+class Handler(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(Path(__file__).resolve().parents[1]/"dist")))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base='http://127.0.0.1:%s/'%server.server_port
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=__import__('os').environ.get('POKEAPP_BROWSER',"chromium"),args=['--no-sandbox','--disable-gpu','--single-process','--no-zygote','--disable-dev-shm-usage'])
+ page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,device_scale_factor=1)
+ page.on("pageerror",lambda e:print("ERROR",e,flush=True))
+ page.add_init_script('window.AndroidAlbum={systemTheme:v=>{},oledMode:v=>{}}')
+ page.goto(base+'index.html')
+ page.wait_for_timeout(500)
+ page.evaluate("""()=>{let p=Hub.progress();p.owned=['mep-029','mep-023','mep-030','mep-110','mep-107','mep-109','mep-099','30th-c-016'];p.wanted=['mep-093','2024sv-9','mep-028','mep-022','mep-024','mep-025'];Hub.put('pokemon-personal-progress-v1',p);Hub.homeFrom(p)}""")
+ page.set_default_timeout(7000)
+ page.set_viewport_size({'width':320,'height':700})
+ page.goto(base+'meus-albuns.html#search')
+ page.wait_for_timeout(950)
+ page.fill('#catalogSearch','MEP Black Star Promos')
+ page.wait_for_timeout(700)
+ page.locator('#builder .tools .options72').click()
+ page.get_by_text('Minhas buscas',exact=True).last.click()
+ print('search menu',page.locator('dialog[open]').last.inner_text()[:70],flush=True)
+ page.keyboard.press('Escape')
+ page.wait_for_timeout(400)
+ page.evaluate("""()=>{const cc=Array.from({length:13},(_,i)=>catalogueCard('mep-'+String(i+1).padStart(3,'0')));CollectionTools.openShare(cc,setCatalogImage)}""")
+ def ready():
+  page.wait_for_selector('#collectionShareSend:enabled')
+  assert page.evaluate('collectionShare.scrollWidth<=collectionShare.clientWidth+1')
+ ready()
+ print('pages',page.locator('#sharePartLabel').inner_text(),flush=True)
+ page.select_option('#format72','1');page.select_option('#style72','dark')
+ ready()
+ assert page.evaluate('collectionShareImage.width==1080&&collectionShareImage.height==1080')
+ page.fill('#collectionShareCaption','Teste 01')
+ page.click('#sharePartNext');ready()
+ assert page.locator('#sharePartLabel').inner_text().startswith('2')
+ page.click('#sharePartPrev');ready()
+ assert page.input_value('#collectionShareCaption')=='Teste 01'
+ page.select_option('#intent72','2')
+ page.click('#collectionShare summary');page.fill('#value72','invalido')
+ assert page.is_disabled('#collectionShareSend')
+ page.fill('#value72','99,95');ready()
+ page.goto(base+'binder.html?view=wanted')
+ page.wait_for_timeout(700)
+ page.click('.header-inner .options72')
+ print(page.locator('dialog[open]').last.inner_text(),flush=True)
+ page.keyboard.press('Escape')
+ page.wait_for_timeout(300)
+ for url in ['index.html','meus-albuns.html','meus-albuns.html#search','binder.html?view=wanted','index.html?focus=all#stats']:
+  page.goto(base+url);page.wait_for_timeout(750)
+  print(url,page.evaluate('[innerWidth,document.documentElement.scrollWidth]'),flush=True)
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+ print("OK")

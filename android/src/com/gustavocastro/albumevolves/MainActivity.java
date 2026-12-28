@@ -36,7 +36,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         UpdateReceiver.cleanup(this);
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.rgb(11,11,19));
+        root.setBackgroundColor(Color.rgb(12,13,18));
         web = new WebView(this);
         root.addView(web, new FrameLayout.LayoutParams(-1,-1));
         setContentView(root);
@@ -377,7 +377,7 @@ public final class MainActivity extends Activity {
     }
     private boolean darkNative=true,oledNative;
     private void applyNativeTheme(boolean dark,boolean oled){
-        int color=dark?(oled?Color.BLACK:Color.rgb(11,11,19)):Color.rgb(246,247,250);
+        int color=dark?(oled?Color.BLACK:Color.rgb(12,13,18)):Color.rgb(246,247,250);
         root.setBackgroundColor(color);web.setBackgroundColor(color);
         if(Build.VERSION.SDK_INT>=30){
             android.view.WindowInsetsController bars=getWindow().getInsetsController();

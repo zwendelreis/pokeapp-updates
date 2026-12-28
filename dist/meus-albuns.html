@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR" class="v41"><head><link rel="icon" href="art/prisma.svg" type="image/svg+xml"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meus álbuns · Pokémon TCG</title><link rel="stylesheet" href="album.css?v=1.6.9"><link rel="stylesheet" href="personal.css?v=1.6"><link rel="stylesheet" href="collection-tools.css?v=1.6.3"><link rel="stylesheet" href="library.css"><script src="appearance.js"></script><link rel="stylesheet" href="refinado42.css"></head>
+<link rel="stylesheet" href="variants.css"><script src="variants.js"></script><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="native-ui.css"><script src="native-ui.js"></script><link rel="stylesheet" href="flow.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="poke.css"><link rel="stylesheet" href="next32.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="refine.css"><link rel="stylesheet" href="prisma.css"><link rel="stylesheet" href="museu.css"><link rel="stylesheet" href="tipografia.css"><link rel="stylesheet" href="evolution.css"><link rel="stylesheet" href="prisma41.css"><link rel="stylesheet" href="controls.css"><link rel="stylesheet" href="gallery50.css"><link rel="stylesheet" href="compact62.css"><link rel="stylesheet" href="stack.css"><script src="stack-share.js"></script><script defer src="stack-ui.js"></script><script src="boot.js"></script><body class="shelf"><main class="wrap personal">
+<div id="shelfHome">
+<div class="screenTitle"><h1>Meus álbuns</h1><button id="moreShelf" aria-label="Minha coleção">•••</button><button id="backupMenu" aria-label="Backup e aparência"><svg viewBox="0 0 24 24"><path d="M6 17a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8M12 21V10m-4 4 4-4 4 4"/></svg></button></div>
+<a hidden class="featuredAlbum" href="index.html#album"><div><h2>Eevolutions</h2><p id="mainTally"></p><progress max="411" id="mainProgress"></progress></div><div class="fan"><img src="images/43.webp" alt=""><img src="images/46.webp" alt=""><img src="images/44.webp" alt=""></div></a>
+<button id="browseCatalog" disabled><span class="stack"><img src="images/41.webp" alt=""><img src="images/38.webp" alt=""></span><span>Abrir catálogo<small>34.800 cartas</small></span><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<div class="screenTitle"><h2>Minhas coleções</h2><button id="newAlbum" aria-label="Novo álbum" disabled><svg aria-hidden="true" viewBox="0 0 24 24" class="actionIcon"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<p id="managerNotice" role="status"></p>
+<div id="albums" class="personal-shelf"></div>
+<button id="firstAlbum"><img src="art/binder-vignette.webp" alt="">Criar álbum</button>
+</div>
+<dialog id="backups"><form method="dialog"><button>Fechar</button></form><h2>Backup e aparência</h2><p>Inclui Eevolutions, álbuns personalizados, variantes, desejos, cotações e preferências. As imagens do catálogo são baixadas novamente.</p><button id="backupExport">Salvar backup completo</button><button id="backupImport">Restaurar backup</button><label class="effectSetting"><input type="checkbox" id="shineSetting"> Reflexo nas cartas especiais</label><input type="file" id="backupFile" accept=".json,application/json" hidden></dialog>
+<section id="builder" hidden aria-labelledby="builderTitle">
+<div class="catalog-heading"><h2 id="builderTitle">Criar álbum</h2><button id="cancelAlbum" type="button">Fechar</button></div>
+<form id="albumForm">
+<label id="albumNameField" class="name-field">Nome do álbum<input id="albumName" maxlength="72" required placeholder="Ex.: Roedores fofinhos"></label>
+<details id="customize"><summary>Personalizar capa</summary><fieldset id="coverEditor" class="cover-editor">
+<legend>Capa do álbum</legend>
+<label>Cor da capa <select id="coverColor"></select></label>
+<div id="coverPreview" class="cover-preview" aria-label="Prévia da capa"></div>
+<p id="coverStatus" role="status">Use o botão “Na capa” nas cartas abaixo para destacar até três.</p>
+<div id="featuredCards" class="featured-cards"></div>
+</fieldset></details>
+<div class="catalogSearch">
+<label>Buscar carta, número ou ilustrador<input id="catalogSearch" type="search" aria-describedby="catalogSearchHelp" placeholder="Ex.: Pawmi ou 084/103"></label>
+</div><div class="tools"><button type="button" data-icon="filter" data-sheet="catalogFilters">Filtros</button><button type="button" data-icon="sort" data-sheet="sorting">Ordenar</button><button type="button" data-icon="check" data-sheet="pick">Selecionar</button></div>
+<dialog id="catalogFilters"><h2>Filtrar cartas</h2><div class="personal-filters">
+<div class="catalog-filter"><span>Pokémon</span><button type="button" data-filter="catalogSpecies">Todos</button><select id="catalogSpecies" multiple hidden></select></div>
+<div class="catalog-filter"><span>Expansão</span><button type="button" data-filter="catalogExpansion">Todos</button><select id="catalogExpansion" multiple hidden></select></div>
+<div class="catalog-filter"><span>Tipo na Pokédex</span><button type="button" data-filter="catalogOfficial">Todos</button><select id="catalogOfficial" multiple hidden></select></div>
+<div class="catalog-filter"><span>Tipo impresso no TCG</span><button type="button" data-filter="catalogPrinted">Todos</button><select id="catalogPrinted" multiple hidden></select></div>
+
+<label class="personal-check"><input id="catalogFamily" type="checkbox">Incluir família evolutiva</label>
+<label class="personal-check"><input id="includeJapanese" type="checkbox">Incluir edições japonesas</label>
+<label class="personal-check"><input id="onlyPics" type="checkbox">Só com fonte de imagem cadastrada</label><label class="personal-check"><input id="showSelected" type="checkbox">Só cartas selecionadas</label>
+</div>
+<button type="button" class="done">Ver resultados</button></dialog>
+<dialog id="sorting"><h2>Ordenar por</h2><label class="card-order">Ordenar por <select id="catalogOrder"><option value="">Ordem do catálogo</option><option value="price-asc">Menor preço primeiro</option><option value="price-desc">Maior preço primeiro</option><option value="release-asc">Coleções mais antigas</option><option value="release-desc">Coleções mais recentes</option><option value="name">Nome de A a Z</option></select></label>
+</dialog><p id="catalogSearchHelp" class="catalog-search-help" aria-live="polite" hidden></p>
+<div class="binder-sheet">
+<div class="catalog-heading"><p id="catalogCount" aria-live="polite"></p><button type="button" id="catalogDensity"></button><dialog id="pick"><h2>Selecionar cartas</h2><button id="selectPage" type="button">Selecionar página</button><button id="selectResults" type="button">Selecionar resultados</button><button type="button" class="done">Fechar</button></dialog></div>
+<div id="catalogGrid" class="grid"></div>
+<div class="page-navigation"><button id="catalogPrevious" type="button">Anterior</button><button type="button" id="catalogPage"></button><button id="catalogNext" type="button">Próxima</button></div></div>
+<div class="save-selection"><strong id="selectionCount" aria-live="polite"></strong><div class="backup"><button id="shareResults" type="button">Compartilhar</button><button id="saveAlbum" type="submit">Salvar álbum</button></div></div>
+</form></section><dialog id="albumActions"><h2></h2><div></div><button class="done">Fechar</button></dialog></main><nav class="dock">
+<a href="index.html#album"><svg data-icon41="Início" class="tab381" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h6.3m6.4 0h6.3"/><circle cx="12" cy="12" r="3.2"/></svg>Início</a>
+<a aria-current="page" href="meus-albuns.html"><svg data-icon41="Álbuns" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg> Álbuns</a><a href="meus-albuns.html#search"><svg data-icon41="Buscar" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> Buscar</a>
+<a href="binder.html?view=wanted"><svg data-icon41="Desejos" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg> Desejos</a>
+<a href="index.html?focus=all#stats"><svg data-icon41="Progresso" class="tab381" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg> Progresso</a>
+</nav>
+<dialog id="catalogFilterDialog" class="collection-dialog filter-sheet" aria-labelledby="catalogFilterTitle">
+<form method="dialog"><button>Fechar</button></form>
+<h2 id="catalogFilterTitle"></h2>
+<label>Buscar opção<input id="catalogFilterSearch" type="search"></label>
+<div id="catalogFilterOptions"></div>
+<div class="filter-actions"><span id="catalogFilterTotal" aria-live="polite"></span><button id="catalogFilterClear" type="button">Limpar</button><button id="catalogFilterApply" type="button">Aplicar</button></div>
+</dialog>
+<script src="catalog-data.js?v=1.3.1"></script><script src="catalog-ja.js?v=1.5"></script><script src="mapping.js"></script><script src="icons31.js"></script><script src="shared.js"></script><script src="poke.js"></script><script src="flow.js"></script><script src="personal-model.js?v=1.6.6"></script><script src="liga-nm.js?v=1.6.7"></script><script src="quote-history.js?v=1.6.7"></script><script src="liga-data.js?v=1.6.4"></script><script src="liga-links.js?v=1.6.4"></script><script src="price-reference-data.js?v=1.6.8"></script><script src="price-reference.js?v=1.6.8"></script><script src="collection-tools.js?v=1.6.9"></script><script src="release-dates.js?v=1.6.9"></script><script src="card-order.js?v=1.6.9"></script><script src="next32.js"></script><script src="artists34.js"></script><script src="atelier.js"></script><script src="refine.js"></script><script src="prisma.js"></script><script src="art40.js"></script><script src="prisma41.js"></script><script src="museu.js"></script><script src="pdf36.js"></script><script src="evolution.js"></script><script src="studio.js"></script><script src="personal-manager.js?v=1.6.9"></script><script src="species50.js"></script><script src="gallery50.js"></script></body></html>

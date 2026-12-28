@@ -12,7 +12,7 @@
    if(!album){
      name.placeholder='Seu nome';name.maxLength=28;name.value=prefs.name50||'';
      name.setAttribute('aria-label','Seu nome');
-     d.append(name)
+     d.append(name,action('Salvar',()=>{prefs.name50=name.value.trim();Hub.save();d.close();draw()}));return
    }
    input.placeholder='Buscar Pokémon ou número';input.setAttribute('aria-label',input.placeholder);
    const selected=el('strong');
@@ -63,7 +63,7 @@
  }
  const crops65={'mep-099':[4,16],'mep-093':[13,11],'mep-030':[6,15],'2024sv-9':[11,12],'30th-c-016':[3,10]};
  async function spotlight(k){
-   const frame=el('div',undefined,'frame65'),hero=action('',go(k?Hub.url('card',k):'meus-albuns.html#search'),'spot64');
+   const frame=el('div',undefined,'frame65'),hero=action('',go(k?Hub.url('card',k)+'&from=recent':'meus-albuns.html#search'),'spot64');
    const copy=el('span'),title=el('b',k?'Ver carta':'Adicionar primeira carta'),sub=el('small');
    copy.append(el('small',k?'Última aquisição':'Sua coleção começa aqui'),title,sub);
    const img=new Image();img.alt='';img.className='scene64';img.src='scenes/b9.webp';
@@ -122,13 +122,13 @@
   gear.setAttribute('aria-label','Ferramentas e ajustes');
   gear.setAttribute('aria-haspopup','dialog');
   gear.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m9.5 2-.6 2.5-1.8 1-2.5-.7-2.4 4.3 1.8 1.8v2.2l-1.8 1.8 2.4 4.3 2.5-.7 1.8 1 .6 2.5h5l.6-2.5 1.8-1 2.5.7 2.4-4.3-1.8-1.8v-2.2l1.8-1.8-2.4-4.3-2.5.7-1.8-1-.6-2.5Z"/><circle cx="12" cy="12" r="3.5"/></svg>';
-  const avatar=new Image();avatar.src=portrait(prefs.actor50||25);avatar.alt='';profile.append(avatar);
+  const avatar=new Image();avatar.src='stack.svg';avatar.alt='';profile.append(avatar);
   const logo=el('h1',undefined,'logo6');logo.append(el('span',prefs.name50?'Coleção de '+prefs.name50:'Minha coleção'));
-  logo.prepend(Evolution.icon('cards'));top.append(logo,gear,profile);panel.append(top);
+  top.append(profile,logo,gear);panel.append(top);
   spotlight(total?keys[0]:null);
   const row=el('div',undefined,'quick6');
   for(const [label,n,fn] of [['Cartas',total,go(Hub.url('inventory'))],['Únicas',p.owned.length,go(Hub.url('inventory'))],['Desejos',p.wanted.length,go(Hub.url('wanted'))]]){
-    const b=action('',fn);b.append(el('span',label),el('b',String(n)));row.append(b)
+    const b=action('',fn);b.append(el('b',String(n)),el('span',label.toLowerCase()));row.append(b)
   }
   if(total||p.wanted.length||prefs.favs38?.length)panel.append(row);
   function section(label,more,fn){
@@ -137,7 +137,7 @@
   if(total){section('Adições recentes','Ver todas ›',go(Hub.url('smart')+'&rule=recent'));
   const strip=el('div',undefined,'strip50');panel.append(strip);
   for(const k of keys.slice(0,8)){
-    const link=el('a');link.href=Hub.url('card',k);link.setAttribute('aria-label',Hub.family.get(k)?.name||k);const thumb=art(k),caption=el('strong',Hub.family.get(k)?.name||k);
+    const link=el('a');link.href=Hub.url('card',k)+'&from=recent';link.setAttribute('aria-label',Hub.family.get(k)?.name||k);const thumb=art(k),caption=el('strong',Hub.family.get(k)?.name||k);
     link.append(thumb,caption);strip.append(link);
     Poke.catalog().then(()=>{if(link.isConnected){const name=catalogueCard(k)?.name||caption.textContent;caption.textContent=name;link.setAttribute('aria-label',name)}}).catch(()=>{})
   }

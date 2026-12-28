@@ -23,7 +23,7 @@ const Evolution=(()=>{
   const root=document.documentElement;
   const on=!!p.amoled38&&root.classList.contains('dark');
   root.classList.toggle('oled38',on);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',on?'#000000':root.classList.contains('dark')?'#0b0b13':'#f6f7fa');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',on?'#000000':root.classList.contains('dark')?'#0c0d12':'#f6f7fa');
   window.AndroidAlbum?.oledMode?.(on)
  }
  const paths={
