@@ -34,8 +34,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        File[] stale=getCacheDir().listFiles();
-        if(stale!=null)for(File old:stale)if(old.getName().matches("update-[a-f0-9-]{36}[.]apk")&&System.currentTimeMillis()-old.lastModified()>86400000L)old.delete();
+        UpdateReceiver.cleanup(this);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(11,11,19));
         web = new WebView(this);
@@ -297,34 +296,25 @@ public final class MainActivity extends Activity {
                 checking63=false;
                 if(isFinishing()||isDestroyed()||!foreground)return;
                 if(version==null){if(manual)alert(message);return;}
-                new android.app.AlertDialog.Builder(MainActivity.this,android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle("Pokeapp "+version+" disponível")
-                    .setMessage((changes.isEmpty()?"":changes+"\n\n")+"O Pokeapp fará o download aqui. Confirme a instalação quando o Android pedir.")
-                    .setNegativeButton("Mais tarde",null)
-                    .setPositiveButton("Atualizar",new android.content.DialogInterface.OnClickListener(){
-                        public void onClick(android.content.DialogInterface d,int which){
-                            download67(version,size,hash);
-                        }
-                    }).show();
+                if(progress67!=null||ready67!=null)return;
+                new UpdatePrompt(MainActivity.this,version,"Atualização disponível")
+                    .offer(changes,size,new Runnable(){public void run(){download67(version,size,hash);}});
             }});
         }},"PokeappUpdates").start();
     }
 
     private volatile boolean cancelled67;
-    private android.app.ProgressDialog progress67;
+    private UpdatePrompt progress67;
+    private String updateVersion;
     private File ready67;
     private boolean permission67;
     private void download67(final String version,final long size,final String hash){
         if(progress67!=null)return;
         cancelled67=false;
-        final android.app.ProgressDialog dialog=new android.app.ProgressDialog(this,android.R.style.Theme_Material_Dialog_Alert);
+        updateVersion=version;
+        final UpdatePrompt dialog=new UpdatePrompt(this,version,"Baixando atualização");
         progress67=dialog;
-        dialog.setTitle("Pokeapp "+version);
-        dialog.setMessage("Baixando atualização…");
-        dialog.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);
-        dialog.setMax(100);dialog.setCancelable(false);
-        dialog.setButton(-2,"Cancelar",new android.content.DialogInterface.OnClickListener(){public void onClick(android.content.DialogInterface d,int w){cancelled67=true;}});
-        dialog.show();
+        dialog.downloading(new Runnable(){public void run(){cancelled67=true;}});
         new Thread(new Runnable(){public void run(){
             File part=null;
             String error="Não foi possível baixar a atualização. Confira a conexão e o espaço livre.";
@@ -334,7 +324,7 @@ public final class MainActivity extends Activity {
                 UpdateDownload.transfer(url,part,size,hash,new UpdateDownload.Progress(){public void report(int percent)throws IOException{
                     if(cancelled67)throw new InterruptedIOException();
                     runOnUiThread(new Runnable(){public void run(){if(dialog.isShowing()){
-                        dialog.setProgress(percent);if(percent==100)dialog.setMessage("Verificando assinatura…");
+                        dialog.update(percent);
                     }}});
                 }});
                 UpdateDownload.verify(MainActivity.this,part,version);
@@ -361,15 +351,11 @@ public final class MainActivity extends Activity {
         try{
             if(!getPackageManager().canRequestPackageInstalls()){
                 permission67=true;
-                new android.app.AlertDialog.Builder(this,android.R.style.Theme_Material_Dialog_Alert)
-                    .setTitle("Permitir a atualização")
-                    .setMessage("O Android precisa da sua autorização para instalar pelo Pokeapp. Ative a permissão e volte para confirmar a instalação.")
-                    .setCancelable(false)
-                    .setNegativeButton("Cancelar",new android.content.DialogInterface.OnClickListener(){public void onClick(android.content.DialogInterface d,int w){discard67();}})
-                    .setPositiveButton("Abrir ajustes",new android.content.DialogInterface.OnClickListener(){public void onClick(android.content.DialogInterface d,int w){
+                new UpdatePrompt(this,updateVersion,"Permitir instalação")
+                    .permission(new Runnable(){public void run(){
                         try{startActivityForResult(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())),1267);}
                         catch(RuntimeException e){discard67();alert("Abra as permissões de instalação nos ajustes do Android.");}
-                    }}).show();
+                    }},new Runnable(){public void run(){discard67();}});
                 return;
             }
             Uri apk=Uri.parse("content://"+SharedCardProvider.AUTHORITY+"/"+ready67.getName());

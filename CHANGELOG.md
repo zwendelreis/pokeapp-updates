@@ -2,6 +2,12 @@
 
 [Versões e downloads](https://github.com/zwendelreis/pokeapp-updates/releases)
 
+## 6.11.0
+
+- O instalador temporário é removido após a atualização.
+- Novo aviso com tamanho do download e resumo das novidades.
+- Acompanhe o progresso e a verificação do arquivo no app.
+
 ## 6.10.0 · Marcar cartas em lote
 
 - Após selecionar cartas, toque em Marcar Tenho para adicionar uma cópia de cada carta nova.
