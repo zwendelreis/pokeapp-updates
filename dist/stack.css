@@ -141,3 +141,32 @@ html#stackRoot#stackRoot.v41.prisma35 body #builder.browsing22 .cardName37 .num7
 html#stackRoot#stackRoot.v41.prisma35 body #builder.browsing22 .cardName37{font-size:12px!important;overflow-wrap:normal!important}
 html#stackRoot body #builder.browsing22 .cardName37 .catalogTitle{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html#stackRoot body #builder.browsing22 .cardName37:has(.catalogTitle){display:block!important;width:100%;min-width:0}
+
+/* Paleta compartilhada e seletores do editor */
+html[data-tone]{--appTone:var(--dayAccent)}
+html.dark[data-tone]{--appTone:var(--nightAccent)}
+html#stackRoot#stackRoot#stackRoot[data-tone],html#stackRoot#stackRoot#stackRoot[data-tone] body{
+ --tone6:var(--appTone)!important;--lilac41:var(--appTone)!important;--mint41:var(--appTone)!important;
+ --accent:var(--appTone)!important;--purple:var(--appTone)!important;--vc:var(--appTone)!important;
+ --soft:color-mix(in srgb,var(--appTone) 14%,var(--panel41))!important
+}
+html#stackRoot#stackRoot body .tones73{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+html#stackRoot#stackRoot body .tones73 button,html#stackRoot#stackRoot body dialog.choices73>button,html#stackRoot#stackRoot body #collectionShare .editor72 button.pick73{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+ color:var(--fg41)!important;background:var(--panel41)!important;
+ font:550 14px/1.25 Inter42,sans-serif!important;border:1px solid var(--hair41)!important;border-radius:12px!important;
+ width:100%!important;min-width:0!important;min-height:46px!important;padding:8px 12px!important;text-align:left!important
+}
+html#stackRoot#stackRoot body .tones73 button:before{content:'';width:15px;height:15px;border-radius:50%;background:var(--sample);flex:none;box-shadow:0 0 0 1px #0002}
+html#stackRoot#stackRoot body :is(.tones73,dialog.choices73)>button[aria-pressed=true]{border-color:var(--appTone)!important;background:var(--soft)!important;color:var(--appTone)!important}
+html#stackRoot#stackRoot body :is(.tones73,dialog.choices73)>button[aria-pressed=true]:after{content:'✓';margin-left:auto;font-weight:bold}
+html#stackRoot#stackRoot body .match73{display:flex!important;align-items:center;gap:10px;padding:10px 0;font-size:13px;color:var(--fg41)}
+html#stackRoot#stackRoot body .match73 input{width:20px;height:20px;accent-color:var(--appTone)}
+html#stackRoot#stackRoot body #collectionShare .editor72 select[hidden]{display:none!important}
+html#stackRoot#stackRoot body #collectionShare .editor72 button.pick73:after{content:'';width:6px;height:6px;margin-left:auto;border:solid var(--appTone);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);flex:none}
+html#stackRoot#stackRoot body #collectionShare .editor72 button.pick73:disabled{opacity:.55}
+html#stackRoot#stackRoot body dialog.choices73{background:var(--paper41)!important;color:var(--fg41)!important}
+html#stackRoot#stackRoot body dialog.choices73>button{margin:5px 0!important}
+@media(max-width:370px){
+ html#stackRoot#stackRoot body .tones73 button,html#stackRoot#stackRoot body #collectionShare .editor72 .pair72 button.pick73{font-size:12px!important;padding-inline:7px!important;gap:5px!important}
+}

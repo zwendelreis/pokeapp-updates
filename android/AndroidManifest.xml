@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
- package="com.gustavocastro.albumevolves.beta" android:versionCode="68" android:versionName="6.12.1">
+ package="com.gustavocastro.albumevolves.beta" android:versionCode="69" android:versionName="6.12.2">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
@@ -10,6 +10,33 @@
   <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden">
   </activity>
   <activity-alias android:name=".IconLilac" android:enabled="true" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stack">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackJade" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackjade">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackCopper" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackcopper">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackIce" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackice">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackPrism" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackprism">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackViolet" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackviolet">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackRose" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackrose">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackOcean" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackocean">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackForest" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackforest">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+  <activity-alias android:name=".IconStackHoney" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@mipmap/stackhoney">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity-alias>
   <activity-alias android:name=".IconDex" android:enabled="false" android:exported="true" android:targetActivity=".MainActivity" android:icon="@drawable/pokedex">

@@ -148,14 +148,49 @@ const Hub=(()=>{
     if(!prefs.history?.length)h.append(el('p','Suas próximas alterações aparecerão aqui.'))
   }),action('Configurações',Studio.settings),action('Linha do tempo',Studio.timeline),action('Backup e catálogo',()=>location.href='meus-albuns.html#backup'))
  }
+ const palette=[["Lavanda", "#6042ac", "#c0b4ff", "Lilac"], ["Jade", "#006b60", "#91efca", "StackJade"], ["Cobre", "#964622", "#ffb083", "StackCopper"], ["Gelo", "#256580", "#addbff", "StackIce"], ["Prisma", "#4455bb", "#a4adff", "StackPrism"], ["Lilás", "#6841ae", "#da9fff", "StackViolet"], ["Rosa", "#a12c61", "#ffabd1", "StackRose"], ["Oceano", "#245aa1", "#72baff", "StackOcean"], ["Floresta", "#116655", "#99df94", "StackForest"], ["Mel", "#895412", "#fbd183", "StackHoney"]];
+ function selectedTone(){
+   const old={'#b9afff':'Cobre','#91efca':'Jade','#c3bcff':'Lavanda','#addbff':'Gelo'};
+   return palette.find(c=>c[1]===prefs.color?.[0])||palette.find(c=>c[0]===old[prefs.tone6])||palette[0]
+ }
+ function brand(){
+   const [,light,dark]=selectedTone();
+   const svg=icons31[0][2].replace(/#dcc4ff|#bd9af8/gi,dark).replace(/#b08af8/gi,light);
+   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ }
  function paint(){
-  const root=document.documentElement;if(document.body?.dataset.skin==='4')root.classList.add('dark');root.toggleAttribute('data-custom35',!!prefs.color&&prefs.color[0]!=='#4455bb');root.dataset.type31=prefs.type31||'prisma';
-  root.style.setProperty('--fade',String((prefs.fade??65)/100));
-  root.classList.toggle('cleanGrid',!!prefs.clean);
-  if(prefs.color){
-   const tint=root.classList.contains('dark')?prefs.color[1]:prefs.color[0];
-   for(const v of ['--purple','--accent'])root.style.setProperty(v,tint)
-  }else for(const v of ['--purple','--accent'])root.style.removeProperty(v)
+   const root=document.documentElement;
+   if(document.body?.dataset.skin==='4')root.classList.add('dark');
+   root.dataset.type31=prefs.type31||'prisma';
+   root.style.setProperty('--fade',String((prefs.fade??65)/100));
+   root.classList.toggle('cleanGrid',!!prefs.clean);
+   const [label,light,dark]=selectedTone();
+   root.dataset.tone=label;root.toggleAttribute('data-custom35',true);
+   root.style.setProperty('--dayAccent',light);root.style.setProperty('--nightAccent',dark);
+   document.querySelectorAll('.avatar6 img').forEach(img=>img.src=brand());
+   document.querySelectorAll('.tones73 button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.tone===label))
+ }
+ function syncLauncher(key){
+   const host=window.AndroidAlbum;
+   if(host?.changeIcon && host.currentIcon?.()!==key)host.changeIcon(key)
+ }
+ function tones(d){
+   const row=el('div',undefined,'tones73');
+   for(const [label,light,dark,key] of palette){
+     const btn=action(label,()=>{
+       prefs.color=[light,dark];delete prefs.tone6;save();paint();
+       if(prefs.matchIcon73!==false)syncLauncher(key)
+     });
+     btn.dataset.tone=label;btn.style.setProperty('--sample',dark);
+     btn.setAttribute('aria-pressed',label===selectedTone()[0]);row.append(btn)
+   }
+   d.append(row);
+   if(window.AndroidAlbum?.changeIcon){
+     const label=el('label','Combinar ícone do Android com a cor','match73'),box=el('input');
+     box.type='checkbox';box.checked=prefs.matchIcon73!==false;
+     box.onchange=()=>{prefs.matchIcon73=box.checked;save();if(box.checked)syncLauncher(selectedTone()[3])};
+     label.prepend(box);d.append(label)
+   }
  }
  function fonts(){
    const d=sheet('Tipografia');
@@ -175,20 +210,16 @@ const Hub=(()=>{
    window.syncIcon31=sync;
    d.addEventListener('close',()=>{if(window.syncIcon31===sync)delete window.syncIcon31},{once:true});
    for(const [key,title,svg] of icons31){
-    const b=action('',()=>{if(b.getAttribute('aria-pressed')!=='true')window.AndroidAlbum.changeIcon(key)});
+    const b=action('',()=>{prefs.matchIcon73=false;save();document.querySelectorAll('.match73 input').forEach(box=>box.checked=false);syncLauncher(key)});
     b.dataset.key=key;b.innerHTML=svg;b.append(el('span',title));grid.append(b)
    }
-   sync();d.append(el('p','Toque para aplicar o ícone na tela inicial do Android.'),grid)
+   const auto=action('Usar a cor do aplicativo',()=>{prefs.matchIcon73=true;save();document.querySelectorAll('.match73 input').forEach(box=>box.checked=true);syncLauncher(selectedTone()[3]);d.close()});
+   sync();d.append(auto,el('p','Toque para aplicar o ícone na tela inicial do Android.'),grid)
  }
  function settings(){
   const d=sheet('Personalizar');
   d.append(el('h3','Cor de destaque'));
-  const row=el('div',undefined,'swatches');
-  for(const [label,a,b] of [['Prisma','#4455bb','#b0c4ff'],['Jade','#006b60','#72e2c2'],['Lilás','#6841ae','#c9aaff'],['Rosa','#a12c61','#ffabd1'],['Oceano','#245aa1','#90cfff'],['Floresta','#116655','#7de1c4'],['Mel','#895412','#fbd183']]){
-   const btn=action('',()=>{prefs.color=[a,b];save();paint();row.querySelectorAll('button').forEach(n=>n.textContent=n===btn?'✓':'')});
-   btn.style.background=a;btn.setAttribute('aria-label',label);btn.textContent=(prefs.color?.[0]||'#4455bb')===a?'✓':'';row.append(btn)
-  }
-  d.append(row,el('h3','Intensidade do efeito nas faltantes'));
+  tones(d);d.append(el('h3','Intensidade do efeito nas faltantes'));
   const range=el('input');range.type='range';range.max=80;range.value=prefs.fade??65;range.oninput=()=>{prefs.fade=+range.value;paint();save()};d.append(range);
   for(const [k,t] of [['clean','Ocultar símbolos das cartas'],['defaults','Novas cópias em português e NM'],['vibration','Vibrar ao registrar'],['split','Separar versões no fichário']]){
    const label=el('label',t),check=el('input');check.type='checkbox';check.checked=!!prefs[k];check.onchange=()=>{prefs[k]=check.checked;save();paint();window.refreshLayout?.()};label.append(check);d.append(label)
@@ -200,5 +231,5 @@ const Hub=(()=>{
  }
  migrate();paint();
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- return {acquireMany,commit,family,key,read,put,prefs,progress,saveMain,homeFrom,save,mark,log,el,action,sheet,stage,decorate,url,menu,paint,settings,icons,fonts}
+ return {brand,tones,acquireMany,commit,family,key,read,put,prefs,progress,saveMain,homeFrom,save,mark,log,el,action,sheet,stage,decorate,url,menu,paint,settings,icons,fonts}
 })();

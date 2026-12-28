@@ -10,7 +10,7 @@ const StackShare=(()=>{
  const $=id=>document.getElementById(id);
  const fields=[['language','Idioma'],['condition','Condição'],['quantity','Quantidade por carta'],['value','Preço por carta (R$)'],['interest','Interesses de troca']];
  const allow=[[],['language','condition','value'],['language','condition','quantity','value'],['quantity','interest'],[]];
- const logo=new Image();logo.src='stack.svg';
+ const logo=new Image();
  const title=c=>[c.name+' '+(c.number||''),c.collection,c.requested].filter(Boolean).join(' · ');
  function defaultMode(cards){
   const q=new URLSearchParams(location.search),v=q.get('view');
@@ -93,6 +93,26 @@ const StackShare=(()=>{
   canvas.before(panel);
   const mode=$('intent72'),style=$('style72'),format=$('format72'),name=panel.querySelector('.name72 input');
   mode.value=defaultMode(cards);
+  logo.src=Hub.brand();
+  const controls=[mode,style,format].map(select=>{
+   const label=select.parentNode,title=label.firstChild.textContent;
+   const button=Hub.action('',()=>{
+    const menu=Hub.sheet(title);
+    menu.classList.add('choices73');
+    for(const opt of select.options){
+     const item=Hub.action(opt.text,()=>{
+      select.value=opt.value;menu.close();
+      select.dispatchEvent(new Event('change',{bubbles:true}))
+     });
+     item.setAttribute('aria-pressed',opt.selected);menu.append(item)
+    }
+    menu.querySelector('[aria-pressed=true]')?.focus()
+   },'pick73');
+   button.setAttribute('aria-haspopup','dialog');button.id=select.id+'Button';
+   select.hidden=true;label.htmlFor=button.id;label.append(button);
+   return ()=>{button.textContent=select.selectedOptions[0].text;button.disabled=select.disabled;
+    button.setAttribute('aria-label',title+', '+button.textContent)}
+  });
   $('quantity72').inputMode='numeric';$('value72').inputMode='decimal';
   let parts=[],part=0,token=0,images=[],jpeg='',timer;
   const describe=c=>trade&&+mode.value===3?Studio.tradeText(c):title(c);
@@ -107,7 +127,7 @@ const StackShare=(()=>{
   function refresh(){
    clearTimeout(timer);send.disabled=true;jpeg='';
    const m=+mode.value,raw=style.value==='original',current=parts[part],solo=current.cards.length===1;
-   format.disabled=raw&&solo;name.parentNode.hidden=raw||!solo;
+   format.disabled=raw&&solo;controls.forEach(update=>update());name.parentNode.hidden=raw||!solo;
    panel.querySelector('details').hidden=(!solo||raw)&&!allow[m].length;
    let notes=[],bad='',common=[];
    for(const [key,label] of fields){

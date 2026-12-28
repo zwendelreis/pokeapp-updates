@@ -1,0 +1,3 @@
+- Escolha entre dez cores em Aparência. O destaque e o logo acompanham a seleção nos modos claro e escuro.
+- O ícone da tela inicial do Android pode combinar com a cor escolhida. Desative essa opção para manter um ícone personalizado.
+- Finalidade, Estilo e Formato do compartilhamento agora seguem o tema do app e indicam a opção selecionada.

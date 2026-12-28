@@ -468,7 +468,7 @@ public final class MainActivity extends Activity {
                 darkNative=dark;applyNativeTheme(darkNative,oledNative);
             }});
         }
-        private final String[] ICONS={"Lilac","Dex","Eevee","Rose","Blue","Classic","Ultra","Luna","Espeon","Sylveon","Pikachu"};
+        private final String[] ICONS={"Lilac","Dex","Eevee","Rose","Blue","Classic","Ultra","Luna","Espeon","Sylveon","Pikachu","StackJade","StackCopper","StackIce","StackPrism","StackViolet","StackRose","StackOcean","StackForest","StackHoney"};
         @JavascriptInterface public String currentIcon(){
             android.content.pm.PackageManager pm=getPackageManager();
             for(String key:ICONS){

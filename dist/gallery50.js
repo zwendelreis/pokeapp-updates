@@ -45,16 +45,9 @@
  }
  function style(){
   const d=Hub.sheet('Aparência');
-  for(const [label,color] of [['Cobre','#b9afff'],['Jade','#91efca'],['Lavanda','#c3bcff'],['Gelo','#addbff']]){
-    const b=action(label,()=>{prefs.tone6=color;Hub.save();tint();d.close()});
-    b.style.borderLeft='8px solid '+color;d.append(b)
-  }
+  Hub.tones(d);
   d.append(action('Alternar claro e escuro',()=>{prefs.autoTheme23=false;prefs.amoled38=false;Hub.save();theme(!state.dark);d.close()}),action(prefs.still36?'Ativar movimento':'Reduzir movimento',()=>{prefs.still36=!prefs.still36;Hub.save();location.reload()}))
  }
- function tint(){
-  document.documentElement.style.setProperty('--tone6',/^#[0-9a-f]{6}$/i.test(prefs.tone6)?prefs.tone6:'#b9afff')
- }
- tint();
  function showLists(){
   const d=Hub.sheet('Listas');
   for(const [label,fn] of [['Desejos',go(Hub.url('wanted'))],['Artes favoritas',Evolution.favorites],['Repetidas',go(Hub.url('smart')+'&rule=spare')],['Compras e entregas',go(Hub.url('orders'))],['Trocas',go(Hub.url('trade'))],['Listas inteligentes',go('meus-albuns.html?listas=1')]]){
@@ -122,7 +115,7 @@
   gear.setAttribute('aria-label','Ferramentas e ajustes');
   gear.setAttribute('aria-haspopup','dialog');
   gear.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m9.5 2-.6 2.5-1.8 1-2.5-.7-2.4 4.3 1.8 1.8v2.2l-1.8 1.8 2.4 4.3 2.5-.7 1.8 1 .6 2.5h5l.6-2.5 1.8-1 2.5.7 2.4-4.3-1.8-1.8v-2.2l1.8-1.8-2.4-4.3-2.5.7-1.8-1-.6-2.5Z"/><circle cx="12" cy="12" r="3.5"/></svg>';
-  const avatar=new Image();avatar.src='stack.svg';avatar.alt='';profile.append(avatar);
+  const avatar=new Image();avatar.src=Hub.brand();avatar.alt='';profile.append(avatar);
   const logo=el('h1',undefined,'logo6');logo.append(el('span',prefs.name50?'Coleção de '+prefs.name50:'Minha coleção'));
   top.append(profile,logo,gear);panel.append(top);
   spotlight(total?keys[0]:null);
@@ -181,7 +174,7 @@
    if(location.search==='?listas=1')Flow.lists();
    if(!home)return;
    document.querySelectorAll('.toolbar').forEach(n=>{n.hidden=true;n.style.setProperty('display','none','important')});document.body.prepend(panel);draw();document.body.classList.add('home50');
-   window.addEventListener('pageshow',e=>{if(e.persisted){Object.assign(prefs,Hub.read('ee-settings-21',{}));Studio.syncPrices();tint();draw()}})
+   window.addEventListener('pageshow',e=>{if(e.persisted){Object.assign(prefs,Hub.read('ee-settings-21',{}));Studio.syncPrices();Hub.paint();draw()}})
  })
 })();
 async function compare6(k){
