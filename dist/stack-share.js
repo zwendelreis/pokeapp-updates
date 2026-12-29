@@ -1,11 +1,11 @@
 // Shared export editor for the catalogue, binders and original album.
 const StackShare=(()=>{
  const modes=[
-  ['Minha coleção','#d1baff','M3 7l9-5 9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5'],
-  ['Quero comprar','#91dbff','M4 6h16v15H4z M8 9V6a4 4 0 0 1 8 0v3'],
-  ['À venda','#8ee4c2','M3 3h9l10 10-9 9L3 12Z M8 7a1 1 0 1 0 .1 0'],
-  ['Para troca','#ffca81','M3 7h18l-5-5 M21 17H3l5 5'],
-  ['Novas aquisições','#ffafd9','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z']
+  ['Minha coleção','M3 7l9-5 9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5'],
+  ['Quero comprar','M4 6h16v15H4z M8 9V6a4 4 0 0 1 8 0v3'],
+  ['À venda','M3 3h9l10 10-9 9L3 12Z M8 7a1 1 0 1 0 .1 0'],
+  ['Para troca','M3 7h18l-5-5 M21 17H3l5 5'],
+  ['Novas aquisições','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z']
  ];
  const $=id=>document.getElementById(id);
  const fields=[['language','Idioma'],['condition','Condição'],['quantity','Quantidade por carta'],['value','Preço por carta (R$)'],['interest','Interesses de troca']];
@@ -29,7 +29,7 @@ const StackShare=(()=>{
   const h=canvas.height,w=canvas.width;
   ctx.fillStyle=raw?'#fff':'#0d0e14';ctx.fillRect(0,0,w,h);
   if(raw&&one){ctx.drawImage(first,0,0);return}
-  const [label,color,path]=modes[mode];
+  const [label,path]=modes[mode],color=Hub.exportAccent();
   if(style==='dynamic'){
    const tiny=document.createElement('canvas');tiny.width=8;tiny.height=10;
    const t=tiny.getContext('2d');t.drawImage(first,0,0,8,10);

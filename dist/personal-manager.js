@@ -15,7 +15,8 @@ byId('catalogDensity').onclick=()=>AlbumUI.picker(AlbumUI.current(catalogLayout)
 let matches = [], page = 0, editing = null;
 let albums = [];
 try { albums = loadAlbums().map(cleanAlbum); } catch { notice('Os álbuns salvos não puderam ser lidos.'); }
-const search = catalogData.cards.map(row => compact([row[0],row[2],row[3],row[4],catalogData.sets[row[1]][0],...row[7].map(i=>catalogData.species[i][0])].join(' ')));
+const search = catalogData.cards.map(row => compact([row[0],row[1]+row[2].split('/')[0],row[2],row[3],row[4],row[17],
+  row[6]==='Promo'?'promo promocional':'',row[0]==='mep-118'?'box coleção de torneios premium':'',catalogData.sets[row[1]][0],...row[7].map(i=>catalogData.species[i][0])].join(' ')));
 function optionList(id, empty, list) {
   byId(id).dataset.empty = empty;
   byId(id).replaceChildren(...list.sort((a,b)=>a[1].localeCompare(b[1],'pt-BR')).map(([value,label])=>new Option(label,value)));
@@ -197,7 +198,7 @@ function renderSearchHelp(suggestions, familyName, automatic) {
 }
 
 function collectResults(overrides = {}) {
-  const query = compact(byId('catalogSearch').value).trim().replace(/\s+/g, ' ');
+  const query = compact(byId('catalogSearch').value).replace(/\b(?:raikaza|raiquaza|rayquaza|rayquasa|raikauza|raykaza)\b/g,'rayquaza').replace(/\bmep[ #-]*(\d{1,3})\b/g,(_,n)=>'mep-'+n.padStart(3,'0')).trim().replace(/\s+/g, ' ');
   const words = query.split(' ').filter(Boolean);
   const selectedSpecies = filterValues('catalogSpecies', overrides);
   const family = byId('catalogFamily').checked;

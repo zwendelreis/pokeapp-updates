@@ -331,7 +331,7 @@ const Atelier=(()=>{
    for(const [k,t] of Object.entries(choices))tabs.append(button(t,()=>{mode=k;draw()}));
    d.append(note(a.name+' · A meta acompanha o inventário. A seleção do álbum permanece como está.'),tabs,body);draw()
  }
- const seeds={...Artists34,'swsh3-136':'tetsuya koizumi'};
+ const seeds={...Artists34,'mep-118':'takuyoa','swsh3-136':'tetsuya koizumi'};
  for(let i=26;i<=34;i++)seeds['swsh12.5gg-GG'+i]='Kouki Saitou';
  function credits(){return {...seeds,...Object.fromEntries(read('extra21',[]).filter(c=>c.illustrator).map(c=>[c.id,c.illustrator])),...p.artists33}}
  function credit(k){return p.artists33?.[k]||seeds[k]||(k?.startsWith('pack-')?read('extra21',[]).find(c=>c.id===k)?.illustrator:'')}

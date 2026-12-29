@@ -170,10 +170,11 @@ const Hub=(()=>{
    });
    return svg
  }
+ const exportAccent=()=>selectedTone()[2];
  function drawBrand(ctx,x,y,size){
    ctx.save();ctx.translate(x,y);ctx.scale(size/96,size/96);
    mark74.forEach((data,i)=>{
-     ctx.fillStyle=i===2?'#101628':selectedTone()[2];ctx.globalAlpha=i===0 ? .72 : 1;
+     ctx.fillStyle=i===2?'#101628':exportAccent();ctx.globalAlpha=i===0 ? .72 : 1;
      ctx.fill(new Path2D(data),'evenodd')
    });
    ctx.restore()
@@ -226,5 +227,5 @@ const Hub=(()=>{
  }
  migrate();paint();
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- return {brand,drawBrand,tones,acquireMany,commit,family,key,read,put,prefs,progress,saveMain,homeFrom,save,mark,log,el,action,sheet,stage,decorate,url,menu,paint,settings,fonts}
+ return {brand,drawBrand,exportAccent,tones,acquireMany,commit,family,key,read,put,prefs,progress,saveMain,homeFrom,save,mark,log,el,action,sheet,stage,decorate,url,menu,paint,settings,fonts}
 })();

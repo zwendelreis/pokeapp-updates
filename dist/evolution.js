@@ -82,7 +82,7 @@ const Evolution=(()=>{
  }
  function provenance(k){
   const saved=Studio.amounts.get(k),ref=PriceReference.get({id:k}),date=saved?.date||ref?.[2],age=date&&Math.floor((Date.now()-Date.parse(date))/86400000);
-  const src=saved?QuoteHistory.sourceLabel(saved):ref?.[2]?'Referência da Liga'+(ref[1]?' · '+ref[1]:''):ref?.[0]?'Estimativa por comparação':'Sem cotação';
+  const src=saved?QuoteHistory.sourceLabel(saved):ref?.[2]?'Referência '+(ref[3]||'da Liga')+(ref[1]?' · '+ref[1]:''):ref?.[0]?'Estimativa por comparação':'Sem cotação';
   return [src,date?date.slice(0,10).split('-').reverse().join('/'):'',age>=90?'Revisar preço':''].filter(Boolean).join(' · ')
  }
  function detail(host,panel,k){
