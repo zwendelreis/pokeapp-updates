@@ -85,3 +85,7 @@ html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .sharePreview81 textarea
 @media(max-width:340px){
  html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareFields81{display:grid;grid-template-columns:1fr}
 }
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 h3.deckGroup82{
+ margin:17px 0 3px!important;padding:7px 0!important;border-bottom:1px solid var(--hair41);
+ color:var(--appTone)!important;font-size:12px!important;letter-spacing:.02em;font-weight:650!important;
+}

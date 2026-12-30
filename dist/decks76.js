@@ -165,6 +165,11 @@
    name.value=deck?.name||'';name.maxLength=72;
    let dirty=false,timer,savedId=deck?.id;
    const marks=new Map(deck?.have||[]);
+   function addHeading(container,id,previous){
+     const group=L.group(id);
+     if(group!==previous)container.append(el('h3',L.groups[group],'deckGroup82'));
+     return group
+   }
    const availability=()=>L.checklist(map,marks,Hub.progress());
    function checkDeck(){
      const {d:checkDialog,main:body,foot:actions}=panel('Cartas do deck');
@@ -178,9 +183,11 @@
        const state=availability(),visible=options.value;
        report.textContent='Tenho '+state.ready+' · Faltam '+state.remaining;
        rows.replaceChildren();
-       for(const [id,qty] of map){
+       let previous=-1;
+       for(const [id,qty] of L.ordered(map)){
          const count=state.have.get(id)||0;
          if(visible==='missing'&&count===qty||visible==='have'&&!count)continue;
+         previous=addHeading(rows,id,previous);
          const name=catalogueCard(id).name;
          const update=value=>{
            if(Next32.lock())return;
@@ -221,7 +228,7 @@
    function saveCurrent(){
      const title=name.value.trim();
      if(!title||!map.size)return false;
-     const value={id:savedId||crypto.randomUUID(),name:title,cards:[...map],have:[...marks].filter(([id])=>map.has(id))};
+     const value={id:savedId||crypto.randomUUID(),name:title,cards:L.ordered(map),have:[...marks].filter(([id])=>map.has(id))};
      const next=savedId?decks().map(item=>item.id===savedId?value:item):[value,...decks()];
      if(!persist(next))return false;
      savedId=value.id;dirty=false;return true
@@ -266,7 +273,9 @@
          if(!name.value.trim()){status.textContent='Dê um nome ao deck para salvar as marcações.';name.focus();return}
          checkDeck()
        },'checkDeck77'));
-       for(const [id,qty] of map){
+       let previous=-1;
+       for(const [id,qty] of L.ordered(map)){
+         previous=addHeading(list,id,previous);
          const box=cardLine(id,control(id)),m=qty-(have.get(id)||0);
          if(m)box.querySelector('.text76').append(el('small',(m===1?'Falta ':'Faltam ')+m+'×','accent76'));
          list.append(box)

@@ -1,0 +1,25 @@
+name: Publicar Pokeapp 7.0.6
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-706.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Baixar a base assinada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v7.0.5 --pattern Pokeapp_7.0.5.apk
+      - name: Restaurar e verificar APK
+        run: python3 release82/restore.py
+      - name: Publicar APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v7.0.6 Pokeapp_7.0.6.apk --target "$GITHUB_SHA" --title "Pokeapp 7.0.6 · Decks em ordem por tipo de carta" --notes-file release82/notes.md

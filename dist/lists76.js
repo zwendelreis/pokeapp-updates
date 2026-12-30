@@ -84,10 +84,29 @@ const Lists76=(()=>{
    const quantities=new Map(deck.cards);
    return Array.isArray(deck.have)&&deck.have.every(pair=>Array.isArray(pair)&&pair.length===2&&quantities.has(pair[0])&&Number.isInteger(pair[1])&&pair[1]>=0&&pair[1]<=999)&&new Set(deck.have.map(pair=>pair[0])).size===deck.have.length
  }
+ const groups=['Pokémon','Apoiadores','Itens','Ferramentas','Estádios','Outros treinadores','Energias','Outras cartas'];
+ const collator=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
+ function group(id){
+   const row=catalogRows.get(id);
+   switch(row?.[5]){
+     case 'Pokémon':return 0;
+     case 'Energia':return 6;
+     case 'Treinador':
+       return keys(row).map(name=>trainerKinds82[name]).find(kind=>kind!==undefined)??5;
+     default:return 7
+   }
+ }
+ function ordered(entries){
+   return [...entries].map(entry=>{
+     const [id]=entry,row=catalogRows.get(id);
+     return {entry,group:group(id),name:row?.[3]||row?.[4]||id}
+   }).sort((a,b)=>a.group-b.group||collator.compare(a.name,b.name)||collator.compare(a.entry[0],b.entry[0]))
+     .map(row=>row.entry)
+ }
  function checklist(cards,marks,progress){
    const owned=new Set(progress.owned),details=new Map(progress.details),have=new Map(),missing=new Map();
    let ready=0,remaining=0;
-   for(const [id,qty] of cards){
+   for(const [id,qty] of ordered(cards)){
      const known=owned.has(id)?details.get(id)?.quantity||1:0;
      const count=Math.min(qty,marks.get(id)??known);
      if(count)have.set(id,count);
@@ -107,12 +126,12 @@ const Lists76=(()=>{
    return {counts,total:counts.reduce((s,n)=>s+n,0),warn}
  }
  function format(map,live){
-   return [...map].map(([id,n])=>{
+   return ordered(map).map(([id,n])=>{
      const r=catalogRows.get(id),code=codes[r[1]],num=r[2].split('/')[0].replace(/^0+(?=\d)/,'');
      const e=norm(r[4]).match(/^(?:basic )?(\w+) energy$/),symbol=e&&Object.keys(energy).find(k=>energy[k]===e[1]);
      const en=symbol?'Basic {'+symbol+'} Energy':r[4];
      return n+' '+(live&&code&&!r[16]?en+' '+code+' '+num:(r[3]||r[4])+' ('+r[2]+')')
    }).join('\n')
  }
- return {parse,resolve,find,numbered,stats,valid,format,checklist}
+ return {parse,resolve,find,numbered,stats,valid,format,checklist,ordered,group,groups}
 })();
