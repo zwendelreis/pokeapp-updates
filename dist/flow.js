@@ -370,7 +370,10 @@ const Flow=(()=>{
    },true);
 
    document.addEventListener('touchstart',e=>{
-     clearTimeout(timer);held=false;if(e.target.closest('.feedback22')){start=null;return}const t=e.touches,n=e.target.closest('.card'),panel=top();
+     clearTimeout(timer);held=false;
+     const panel=top();
+     if(e.target.closest('.feedback22')||panel?.hasAttribute('data-swipe-dismiss-disabled')){start=null;pinch=0;return}
+     const t=e.touches,n=e.target.closest('.card');
      if(t.length>1){start=null;if(grid.contains(e.target)&&!panel&&t.length===2&&!document.body.classList.contains('arranging'))pinch=dist(t);return}
      start={x:t[0].clientX,y:t[0].clientY,panel,grid:grid.contains(e.target),atTop:!panel?.scrollTop};
      if(n&&start.grid&&!panel&&!n.classList.contains('reserved')&&!document.body.classList.contains('arranging'))timer=setTimeout(()=>{held=true;start=null;hold(n)},440)

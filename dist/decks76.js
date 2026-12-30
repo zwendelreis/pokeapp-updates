@@ -9,6 +9,7 @@
  function panel(title){
    const d=el('dialog',undefined,'deck76'),main=el('div',undefined,'main76'),foot=el('div',undefined,'foot76');
    d.setAttribute('aria-label',title);
+   d.dataset.swipeDismissDisabled='';
    const close=button('Fechar',()=>d.close(),'flat76'),head=line(el('h2',title),close);head.classList.add('head76');
    d.append(head,main,foot);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
    return {d,main,foot,head,close}
@@ -92,12 +93,17 @@
    if(navigator.share)try{await navigator.share({title,text});return true}catch(error){if(error.name==='AbortError')return true}
    return false
  }
- function shareDeck(cards,state){
+ function shareDeck(cards,state,deckName){
    const {main}=panel('Compartilhar deck'),format=el('select');
    format.setAttribute('aria-label','Formato');
    format.append(new Option('Liga Pokémon','liga'),new Option('TCG Live','live'));
-   main.append(format);
-   for(const [label,copies] of [['Deck completo',cards],['Cartas que faltam',state.missing],['Cartas que já tenho',state.have]]){
+   const photoCards=[...state.missing].map(([id,quantity])=>({...catalogueCard(id),deckQuantity:quantity}));
+   const photos=button('Faltantes com fotos',()=>{
+     StackShare.open(photoCards,setCatalogImage,false,{deckName});
+   },'primary76');
+   photos.disabled=!photoCards.length;
+   main.append(photos,format);
+   for(const [label,copies] of [['Deck completo',cards],['Cartas que faltam · texto',state.missing],['Cartas que já tenho',state.have]]){
      const share=button(label,async()=>{
        if(!await sendList(label,L.format(copies,format.value==='live')))exportList(copies,label)
      });
@@ -145,6 +151,7 @@
      options.append(new Option('Todas as cartas','all'),new Option('Só as que faltam','missing'),new Option('Só as que tenho','have'));
      report.setAttribute('role','status');
      function refresh(){
+       const scroll=body.scrollTop;
        const state=availability(),visible=options.value;
        report.textContent='Tenho '+state.ready+' · Faltam '+state.remaining;
        rows.replaceChildren();
@@ -178,10 +185,11 @@
          rows.append(box,copies)
        }
        if(!rows.children.length)rows.append(note(visible==='missing'?'Você já tem todas as cópias do deck.':'Nenhuma cópia marcada neste filtro.'));
+       body.scrollTop=scroll;
      }
-     options.onchange=refresh;
+     options.onchange=()=>{body.scrollTop=0;refresh()};
      body.append(report,options,rows);
-     actions.append(savedStatus,line(button('Compartilhar',()=>shareDeck(map,availability()),'primary76'),button('Concluir',()=>checkDialog.close())));
+     actions.append(savedStatus,line(button('Compartilhar',()=>shareDeck(map,availability(),name.value.trim()),'primary76'),button('Concluir',()=>checkDialog.close())));
      refresh()
    }
    const copiesFor=n=>n?'Faltam '+n+' cópia'+(n===1?'':'s'):'Completo';
@@ -244,7 +252,7 @@
      }
      save.disabled=!map.size;out.disabled=!map.size;remove.hidden=!savedId;showHits()
    }
-   const out=button('Compartilhar',()=>shareDeck(map,availability()),'primary76');
+   const out=button('Compartilhar',()=>shareDeck(map,availability(),name.value.trim()),'primary76');
    const remove=button('Excluir deck',()=>{
      const current=decks().find(value=>value.id===savedId);
      if(current)deleteDeck(current,()=>d.close())
