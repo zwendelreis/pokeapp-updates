@@ -53,3 +53,9 @@ html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 input{width:62
 html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button{width:auto!important;margin-left:auto!important}
 html#stackRoot#stackRoot.v41.prisma35 body .deck76 button.checkDeck77,html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button[aria-pressed=true]{color:var(--appTone)!important}
 html#stackRoot#stackRoot.v41.prisma35 body .deck76 .foot76>button+button{margin-top:8px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76) .counter78{min-width:32px;text-align:center;font-variant-numeric:tabular-nums;color:var(--fg41);white-space:nowrap}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button{margin-left:0!important}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button:last-child{margin-left:auto!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76) button.danger78{color:#ff9baf!important;width:auto!important;flex:none}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 button.danger78[hidden]{display:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body .shelf76 button.shelfDelete78{margin:0 0 0 auto!important;background:transparent!important;border-color:transparent!important}

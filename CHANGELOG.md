@@ -2,6 +2,12 @@
 
 [Versões e downloads](https://github.com/zwendelreis/pokeapp-updates/releases)
 
+## 7.0.2 · Marcações automáticas e ações do deck
+
+- Use os botões − e + para ajustar as quantidades. Em Tenho / Faltam, cada toque salva de imediato e Tenho todas completa a edição.
+- Compartilhe o deck completo, as cartas que faltam ou as que já tem pelo botão Compartilhar.
+- Excluir deck fica visível em Meus decks e no editor, com confirmação.
+
 ## 7.0.1 · Controle e compartilhamento de cartas do deck
 
 - Abra o contador Tenho / Faltam para marcar parte das cópias ou a edição inteira.
