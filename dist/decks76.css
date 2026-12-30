@@ -48,3 +48,8 @@ html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76).tabs76 
 html#stackRoot#stackRoot.v41.prisma35 body #shelfHome.playing76 #firstAlbum:not([hidden]),
 html#stackRoot#stackRoot.v41.prisma35 body #shelfHome.playing76 :is(#newAlbum,.shortcuts34,.hub38,.intro72,.tools34,.utilities41,#albums,#browseCatalog){display:none!important}
 html#stackRoot#stackRoot.v41.prisma35 body .shelf76[hidden]{display:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77{justify-content:flex-start;flex-wrap:wrap;padding:6px 0 12px;font-size:12px;color:var(--soft41)}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 input{width:62px!important}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button{width:auto!important;margin-left:auto!important}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 button.checkDeck77,html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button[aria-pressed=true]{color:var(--appTone)!important}
+html#stackRoot#stackRoot.v41.prisma35 body .deck76 .foot76>button+button{margin-top:8px!important}

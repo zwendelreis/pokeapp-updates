@@ -77,7 +77,24 @@ const Lists76=(()=>{
    return rows.length||p.den||p.set?new Set(rows):null
  }
  function valid(list){
-   return Array.isArray(list)&&new Set(list.map(d=>d?.id)).size===list.length&&list.every(d=>d&&typeof d.id==='string'&&/^[a-z0-9-]{1,64}$/.test(d.id)&&typeof d.name==='string'&&d.name.trim()&&d.name.length<=72&&Array.isArray(d.cards)&&d.cards.length&&d.cards.every(pair=>Array.isArray(pair)&&pair.length===2&&catalogContains(pair[0])&&Number.isInteger(pair[1])&&pair[1]>0&&pair[1]<=999)&&new Set(d.cards.map(c=>c[0])).size===d.cards.length)
+   return Array.isArray(list)&&new Set(list.map(d=>d?.id)).size===list.length&&list.every(d=>d&&typeof d.id==='string'&&/^[a-z0-9-]{1,64}$/.test(d.id)&&typeof d.name==='string'&&d.name.trim()&&d.name.length<=72&&Array.isArray(d.cards)&&d.cards.length&&d.cards.every(pair=>Array.isArray(pair)&&pair.length===2&&catalogContains(pair[0])&&Number.isInteger(pair[1])&&pair[1]>0&&pair[1]<=999)&&new Set(d.cards.map(c=>c[0])).size===d.cards.length&&validHave(d))
+ }
+ function validHave(deck){
+   if(deck.have===undefined)return true;
+   const quantities=new Map(deck.cards);
+   return Array.isArray(deck.have)&&deck.have.every(pair=>Array.isArray(pair)&&pair.length===2&&quantities.has(pair[0])&&Number.isInteger(pair[1])&&pair[1]>=0&&pair[1]<=999)&&new Set(deck.have.map(pair=>pair[0])).size===deck.have.length
+ }
+ function checklist(cards,marks,progress){
+   const owned=new Set(progress.owned),details=new Map(progress.details),have=new Map(),missing=new Map();
+   let ready=0,remaining=0;
+   for(const [id,qty] of cards){
+     const known=owned.has(id)?details.get(id)?.quantity||1:0;
+     const count=Math.min(qty,marks.get(id)??known);
+     if(count)have.set(id,count);
+     if(count<qty)missing.set(id,qty-count);
+     ready+=count;remaining+=qty-count
+   }
+   return {have,missing,ready,remaining}
  }
  function stats(map){
    const tally=new Map(),counts=[0,0,0,0],warn=[];
@@ -97,5 +114,5 @@ const Lists76=(()=>{
      return n+' '+(live&&code&&!r[16]?en+' '+code+' '+num:(r[3]||r[4])+' ('+r[2]+')')
    }).join('\n')
  }
- return {parse,resolve,find,numbered,stats,valid,format}
+ return {parse,resolve,find,numbered,stats,valid,format,checklist}
 })();

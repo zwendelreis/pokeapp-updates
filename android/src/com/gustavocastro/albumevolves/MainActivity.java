@@ -488,6 +488,16 @@ public final class MainActivity extends Activity {
                 catch(ActivityNotFoundException e){backup=null;alert("Seletor de arquivos indisponível.");}
             }});
         }
+        @JavascriptInterface public void shareDeckText(final String title,final String text){
+            if(title==null||title.length()>100||text==null||text.isEmpty()||text.length()>150000)return;
+            runOnUiThread(new Runnable(){public void run(){
+                if(!localPage())return;
+                Intent send=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,text)
+                    .putExtra(Intent.EXTRA_SUBJECT,title);
+                try{startActivity(Intent.createChooser(send,title));}
+                catch(ActivityNotFoundException e){alert("Compartilhamento indisponível.");}
+            }});
+        }
         @JavascriptInterface public void shareCard(final String encoded,final String caption){
             if(encoded==null||encoded.length()>6_000_000||caption==null||caption.length()>1000)return;
             runOnUiThread(new Runnable(){public void run(){

@@ -87,15 +87,19 @@
    }
    write()
  }
- function exportList(map){
-   const {main,foot}=panel('Exportar lista'),area=el('textarea'),fmt=el('select'),status=note('');
+ function exportList(map,title='Exportar lista'){
+   const {main,foot}=panel(title),area=el('textarea'),fmt=el('select'),status=note('');
    fmt.setAttribute('aria-label','Formato');fmt.append(new Option('Liga Pokémon','liga'),new Option('TCG Live','live'));
    area.readOnly=true;area.rows=12;fmt.onchange=()=>{area.value=L.format(map,fmt.value==='live');status.textContent=''};fmt.onchange();
    main.append(fmt,area,note('Confira a edição antes de importar em outro serviço. Cartas sem código compatível usam nome e número.'),status);
    foot.append(button('Copiar lista',async()=>{
      try{await navigator.clipboard.writeText(area.value);status.textContent='Lista copiada.'}
      catch{area.focus();area.select();status.textContent=document.execCommand('copy')?'Lista copiada.':'Selecione e copie o texto.'}
-   },'primary76'))
+   },'primary76'),button('Compartilhar lista',async()=>{
+     if(window.AndroidAlbum?.shareDeckText){window.AndroidAlbum.shareDeckText(title,area.value);return}
+     if(navigator.share)try{await navigator.share({title,text:area.value});return}catch(error){if(error.name==='AbortError')return}
+     status.textContent='Use Copiar lista para enviar o texto.'
+   }))
  }
  const decks=()=>Hub.prefs.decks76||[];
  function persist(next){
@@ -109,21 +113,66 @@
    const name=input('Nome do deck'),search=input('Nome, número ou código','search'),list=el('div'),summary=el('div',undefined,'summary76'),result=el('div'),status=note('');
    name.value=deck?.name||'';name.maxLength=72;
    let dirty=false,timer;
-   const progress=Hub.progress(),owned=new Set(progress.owned),details=new Map(progress.details);
-   const missing=(id,n)=>Math.max(0,n-(owned.has(id)?details.get(id)?.quantity||1:0));
+   const marks=new Map(deck?.have||[]);
+   const availability=()=>L.checklist(map,marks,Hub.progress());
+   function checkDeck(){
+     const {d:checkDialog,main:body,foot:actions}=panel('Cartas do deck');
+     const report=note(''),rows=el('div'),options=el('select'),sharing=el('div');
+     options.setAttribute('aria-label','Filtrar cartas do deck');
+     options.append(new Option('Todas as cartas','all'),new Option('Só as que faltam','missing'),new Option('Só as que tenho','have'));
+     report.setAttribute('role','status');
+     function refresh(){
+       const state=availability(),visible=options.value;
+       report.textContent='Tenho '+state.ready+' · Faltam '+state.remaining;
+       rows.replaceChildren();
+       for(const [id,qty] of map){
+         const count=state.have.get(id)||0;
+         if(visible==='missing'&&count===qty||visible==='have'&&!count)continue;
+         const name=catalogueCard(id).name;
+         const quantity=input('Cópias que tenho de '+name,'number');
+         quantity.min=0;quantity.max=qty;quantity.value=count;quantity.inputMode='numeric';
+         const update=value=>{
+           marks.set(id,value);change();refresh();
+         };
+         quantity.onchange=()=>{
+           const value=quantity.valueAsNumber;
+           if(Number.isInteger(value)&&value>=0&&value<=qty&&value!==count)update(value);
+           else quantity.value=count
+         };
+         const quick=button(count===qty?'✓ Tenho todas':'Marcar todas',()=>update(count===qty?0:qty));
+         quick.setAttribute('aria-label',(count===qty?'Desmarcar cópias de ':'Marcar todas as cópias de ')+name);
+         quick.setAttribute('aria-pressed',count===qty);
+         const copies=line(el('span','Tenho'),quantity,el('span','de '+qty),quick);
+         copies.classList.add('checkCopies77');
+         const box=cardLine(id);
+         box.querySelector('.text76').append(el('small',copiesFor(qty-count)));
+         rows.append(box,copies)
+       }
+       if(!rows.children.length)rows.append(note(visible==='missing'?'Você já tem todas as cópias do deck.':'Nenhuma cópia marcada neste filtro.'));
+       const shareMissing=button('Lista do que falta',()=>exportList(state.missing,'Cartas que faltam'));
+       const shareHave=button('Lista do que tenho',()=>exportList(state.have,'Cartas que já tenho'));
+       shareMissing.disabled=!state.remaining;shareHave.disabled=!state.ready;
+       sharing.replaceChildren(line(shareMissing,shareHave))
+     }
+     options.onchange=refresh;
+     body.append(report,options,rows);
+     actions.append(sharing,button('Concluir',()=>checkDialog.close(),'primary76'));
+     refresh()
+   }
+   const copiesFor=n=>n?'Faltam '+n+' cópia'+(n===1?'':'s'):'Completo';
    const change=()=>{dirty=true;draw()};
    name.oninput=()=>{dirty=true;status.textContent=''};
    const save=button('Salvar deck',()=>{
      if(!name.value.trim()){status.textContent='Dê um nome ao deck.';name.focus();return}
      if(!map.size||Next32.lock())return;
-     const value={id:deck?.id||crypto.randomUUID(),name:name.value.trim(),cards:[...map]};
+     const value={id:deck?.id||crypto.randomUUID(),name:name.value.trim(),cards:[...map],have:[...marks].filter(([id])=>map.has(id))};
      if(persist(deck?decks().map(x=>x.id===deck.id?value:x):[value,...decks()])){
        d.close();Flow.notify('Deck salvo')
      }
    },'primary76');
    const plus=(id,by)=>{
      const q=(map.get(id)||0)+by;if(q>999)return;
-     if(q>0)map.set(id,q);else map.delete(id);
+     if(q>0)map.set(id,q);else {map.delete(id);marks.delete(id)}
      change()
    };
    function control(id){
@@ -144,19 +193,16 @@
    }
    search.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{limit=18;hits=L.find(search.value);showHits()},150)};
    function draw(){
-     const {counts,total:n,warn}=L.stats(map),lack=new Map();
-     for(const [id,qty] of map)if(missing(id,qty))lack.set(id,missing(id,qty));
-     const need=[...lack.values()].reduce((a,b)=>a+b,0);
+     const {counts,total:n,warn}=L.stats(map),{have,ready,remaining}=availability();
      summary.replaceChildren(line(el('strong',n+' / 60'),el('small',n===60?'Contagem completa':n>60?'Retire '+(n-60):'Faltam '+(60-n))),
        note(counts[0]+' Pokémon · '+counts[1]+(counts[1]===1?' Treinador · ':' Treinadores · ')+counts[2]+(counts[2]===1?' Energia':' Energias')+(counts[3]?' · '+counts[3]+' outras':'')));
      if(warn.length)summary.append(note('Revise o limite de 4 por nome · '+warn.join(', ')));
      list.replaceChildren();
      if(!map.size)list.append(note('Busque uma carta ou importe uma lista para começar.'));
      else{
-       if(need)list.append(button((need===1?'Falta ':'Faltam ')+total(need)+' na coleção ›',()=>exportList(lack),'flat76'));
-       else list.append(note('Você tem todas as cópias destas edições.'));
+       list.append(button('Tenho '+ready+' · Faltam '+remaining+' ›',checkDeck,'checkDeck77'));
        for(const [id,qty] of map){
-         const box=cardLine(id,control(id)),m=missing(id,qty);
+         const box=cardLine(id,control(id)),m=qty-(have.get(id)||0);
          if(m)box.querySelector('.text76').append(el('small',(m===1?'Falta ':'Faltam ')+m+'×','accent76'));
          list.append(box)
        }
@@ -196,7 +242,8 @@
    for(const value of decks()){
      const {total:n,counts}=L.stats(value.cards),b=button('',()=>editor(value),'deckRow76'),text=el('div',undefined,'text76');
      text.append(el('strong',value.name),el('small',counts[0]+' Pokémon · '+counts[1]+' Trein. · '+counts[2]+' Energ.'));
-     b.append(text,el('b',n+'/60','accent76'));section.append(b)
+     const {remaining}=L.checklist(value.cards,new Map(value.have||[]),Hub.progress());
+     b.append(text,el('b',n+'/60 · faltam '+remaining,'accent76'));section.append(b)
    }
  }
  window.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
