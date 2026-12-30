@@ -146,7 +146,7 @@ function openBuilder(album, browse = false) {
   byId('saveAlbum').hidden = browse;
   updateFilterLabels();
   byId('builder').hidden=false;
-  byId('catalogSearch').placeholder='Nome, número ou ilustrador';
+  byId('catalogSearch').placeholder='Nome, número ou código da edição';
   byId('managerNotice').textContent='';
   window.scrollTo(0,0);
   filter();Flow.restoreBuilder(browse);Next32.start(album,browse);
@@ -211,7 +211,8 @@ function collectResults(overrides = {}) {
   const exact = speciesByName.get(query);
   const byArtist=new Map();
   if(words.length&&!exact)for(const [key,name] of Object.entries(Atelier.credits()))byArtist.set(key,compact(name));
-  const literal = index => words.every(word => search[index].includes(word)||byArtist.get(catalogData.cards[index][0])?.includes(word));
+  const byPrint=Lists76.numbered(query);
+  const literal = index => byPrint?byPrint.has(catalogData.cards[index]):words.every(word => search[index].includes(word)||byArtist.get(catalogData.cards[index][0])?.includes(word));
   let suggestions = [];
   if (!exact && query.length >= 4 && /^[a-z .'-]+$/.test(query) &&
       !search.some((_,index) => literal(index))) {
@@ -228,7 +229,7 @@ function collectResults(overrides = {}) {
   const photos=byId('onlyPics').checked;
   const match=(row,index) => {
     if(photos&&!row[10]&&!row[11]&&!Hub.family.has(row[0])&&!localStorage.getItem('pic23:'+row[0]))return false;
-    if (row[16] && !includeJapanese && !expansion.has(row[1]) && !selections.has(row[0])) return false;
+    if (row[16] && !byPrint?.has(row) && !includeJapanese && !expansion.has(row[1]) && !selections.has(row[0])) return false;
     if ((selected && !selections.has(row[0])) || (expansion.size && !expansion.has(row[1]))) return false;
     if (species.size && !row[7].some(id => species.has(String(id)) || relatives.has(familyOf(id)))) return false;
     if ((official.size && (row[12] !== 'Vinculada' || !row[9].some(type=>official.has(type)))) ||
@@ -503,7 +504,7 @@ async function restore23(backup){if(Next32.lock())return;
       for(const a of Object.values(cfg.physical23||{}))if(!a||!Number.isInteger(a.slot)||a.slot<1||a.slot>1280||typeof a.name!=='string')throw Error();
       if(Object.values(cfg.dates23||{}).some(s=>typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)))throw Error();
       for(const key of ['last23','search23'])if(cfg[key]&&(!Array.isArray(cfg[key])||!cfg[key].every(s=>typeof s==='string')))throw Error();
-      addExternal(backup.extra)
+      addExternal(backup.extra);if(cfg.decks76!==undefined&&!Lists76.valid(cfg.decks76))throw Error()
     }
     const next=backup.albums.map(cleanAlbum);
     if(new Set(next.map(a=>a.id)).size!==next.length)throw Error();
@@ -529,7 +530,7 @@ async function restore23(backup){if(Next32.lock())return;
       updates.set('shine',t.shine?'on':'off');updates.set('wideCards',String(t.wide));
       for(const a of [...albums,...next])updates.set('pin:'+a.id,t.pins.includes(a.id)?'1':null);
     }
-    if(!await AlbumUI.ask('Restaurar backup?',Studio.preview(backup)+' · '+(full?'Os dados atuais da coleção, álbuns personalizados e preferências serão substituídos pelos do arquivo.':'Este backup antigo substitui os álbuns personalizados e seu progresso. Os registros de Eevolutions serão preservados.'),'Restaurar',true))return;
+    if(!await AlbumUI.ask('Restaurar backup?',Studio.preview(backup)+' · '+(full?'Os dados atuais da coleção, decks, álbuns personalizados e preferências serão substituídos pelos do arquivo.':'Este backup antigo substitui os álbuns personalizados e seu progresso. Os registros de Eevolutions serão preservados.'),'Restaurar',true))return;
     try{await Studio.snapshot('antes')}catch{await AlbumUI.ask('Restauração suspensa','Não foi possível salvar a cópia de segurança. Libere espaço e tente de novo.');return}
     if(backup.version===3){
       updates.set('ee-settings-21',JSON.stringify(backup.hub));updates.set('extra21',JSON.stringify(backup.extra));

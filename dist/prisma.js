@@ -10,7 +10,7 @@ const Prisma35=(()=>{
    document.documentElement.classList.add('prisma35');
    if($('shelfHome')){
      const caption=$('shelfHome').querySelector('h1');
-     caption.textContent='Meus álbuns';caption.classList.add('brand35');
+     caption.textContent='Biblioteca';caption.classList.add('brand35');
 
      const top=$('shelfHome').querySelector('.screenTitle');
      top.after($('newAlbum').closest('.screenTitle'));
@@ -38,5 +38,5 @@ const Prisma35=(()=>{
     }
  }
  window.addEventListener('DOMContentLoaded',mount,{once:true});
- return {grid,version:'6.12.4'}
+ return {grid,version:'7.0.0'}
 })();

@@ -1,0 +1,50 @@
+html#stackRoot#stackRoot.v41.prisma35 body #shelfHome.playing76>:not(.title76,.tabs76,.shelf76),
+html#stackRoot#stackRoot.v41.prisma35 body #shelfHome.playing76>.title76>:not(h1),
+html#stackRoot#stackRoot.v41.prisma35 body #builder:not([data-step="2"]) .import76{display:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body #builder[data-step="2"] .import76{display:block!important;margin:4px 0 8px!important;border:1px solid var(--hair41)!important;color:var(--appTone)!important;background:var(--panel41)!important;border-radius:12px!important;padding:8px 14px!important;font-size:13px!important;min-height:38px!important}
+html#stackRoot#stackRoot.v41.prisma35 body dialog.deck76[open]{display:flex!important;flex-direction:column!important;inset:0!important;width:min(100%,520px)!important;height:100dvh!important;max-height:100dvh!important;max-width:100%!important;padding:0!important;margin:auto!important;background:var(--paper41)!important;color:var(--fg41)!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-sizing:border-box!important;transform:none!important;animation:none!important;gap:0!important}
+html#stackRoot#stackRoot.v41.prisma35 body dialog.deck76:before{display:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;letter-spacing:normal}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .line76,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76).line76{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .main76{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;min-height:0}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .head76,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .foot76{flex:none;padding:10px 16px;border-bottom:1px solid var(--hair41)}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .foot76{border-top:1px solid var(--hair41);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .main76>*,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .foot76>*{margin:0 0 12px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .foot76>*:last-child{margin-bottom:0!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) h2,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) h3{margin:0!important;padding:0!important;font-size:17px!important;line-height:1.35!important;font-weight:650!important;letter-spacing:-.4px;color:var(--fg41)!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) h3{font-size:15px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) button,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) input,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) select,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) textarea{appearance:none!important;display:block!important;width:100%!important;max-width:100%!important;font:500 13px/1.4 Inter42,sans-serif!important;min-height:42px!important;height:auto!important;padding:10px 12px!important;margin:0!important;color:var(--fg41)!important;background:var(--panel41)!important;border-radius:12px!important;border:1px solid var(--hair41)!important;box-shadow:none!important;white-space:normal!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) input,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) textarea,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) select{font-size:14px!important;text-align:left!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) textarea{resize:vertical!important;min-height:180px!important;line-height:1.65!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) :focus-visible{outline:1px solid var(--appTone)!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) button{font-weight:600!important;cursor:pointer}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) button:disabled{opacity:.42!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) button.primary76{background:var(--appTone)!important;color:var(--paper41)!important;border-color:transparent!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) button.flat76{width:auto!important;flex:none!important;background:transparent!important;color:var(--appTone)!important;border:0!important;padding:4px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) p.note76,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) small{display:block!important;font:400 12px/1.5 Inter42,sans-serif!important;color:var(--soft41)!important;margin:4px 0!important;padding:0!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) p.note76:empty{display:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .summary76{padding:14px 14px 9px;border-radius:16px;background:var(--panel41)}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .summary76 strong{font-size:20px!important;color:var(--appTone)!important;font-variant-numeric:tabular-nums}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .review76,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .card76{padding:9px 0;border-bottom:1px solid var(--hair41);font-size:13px}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .card76 img{width:34px!important;height:47px!important;flex:none;object-fit:contain;border-radius:4px}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .text76{flex:1;text-align:left}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .text76 strong{font-size:13px!important;line-height:1.35!important;font-weight:600}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .text76 small{font-size:11px!important;margin:2px 0!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .accent76,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .review76 button{color:var(--appTone)!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .review76 button{flex:none!important;width:auto!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .skip76{opacity:.6}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .qty76{gap:0;flex:none}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .qty76 button,html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .qty76 input{width:36px!important;min-height:40px!important;padding:0!important;text-align:center!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .qty76 button{font-size:18px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .qty76 input{width:32px!important;background:transparent!important;border:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .qty76 input::-webkit-inner-spin-button{display:none}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .deckRow76{display:flex!important;align-items:center;gap:6px;margin-top:10px!important;padding:14px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .empty76{text-align:center;padding:60px 20px;color:var(--appTone)}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76) .empty76 svg{margin-bottom:15px}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76).shelf76 .primary76{width:auto!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76).tabs76{display:flex!important;gap:3px!important;border-radius:14px;padding:3px;background:var(--panel41);margin:10px 0 18px!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76).tabs76 button{min-height:36px!important;padding:6px!important;color:var(--soft41)!important;background:transparent!important;border:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76,.tabs76).tabs76 button[aria-pressed=true]{background:var(--paper41)!important;color:var(--appTone)!important}
+html#stackRoot#stackRoot.v41.prisma35 body #shelfHome.playing76 #firstAlbum:not([hidden]),
+html#stackRoot#stackRoot.v41.prisma35 body #shelfHome.playing76 :is(#newAlbum,.shortcuts34,.hub38,.intro72,.tools34,.utilities41,#albums,#browseCatalog){display:none!important}
+html#stackRoot#stackRoot.v41.prisma35 body .shelf76[hidden]{display:none!important}

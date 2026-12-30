@@ -65,7 +65,7 @@ const Studio=(()=>{
    if(type==='diário'){localStorage.autoIndex36=((Number(localStorage.autoIndex36)||0)+1)%7;localStorage.setItem('lastAuto23',String(time))}
  }
  function preview(v){
-   const n=v.albums.length,o=v.progress?.owned?.length??v.home?.owned?.length??0,w=v.progress?.wanted?.length??v.home?.wanted?.length??0;return n+(n===1?' álbum':' álbuns')+' · '+o+(o===1?' adquirida':' adquiridas')+' · '+w+(w===1?' desejo':' desejos')
+   const n=v.albums.length,o=v.progress?.owned?.length??v.home?.owned?.length??0,w=v.progress?.wanted?.length??v.home?.wanted?.length??0;const decks=v.hub?.decks76?.length||0;return n+(n===1?' álbum':' álbuns')+' · '+decks+(decks===1?' deck':' decks')+' · '+o+(o===1?' adquirida':' adquiridas')+' · '+w+(w===1?' desejo':' desejos')
  }
  async function safety(){
    if(!shelf){location.href='meus-albuns.html#safety';return}
@@ -100,7 +100,7 @@ const Studio=(()=>{
    d.append(button('Últimas aquisições',Museum.recent),button('Conquistas por Pokémon',Museum.medals));group('Imagens e armazenamento');d.append(button('Imagens offline',Evolution.storage));d.append(button('Revisar fontes de imagens e links',()=>{if(shelf||book)audit();else location.href='meus-albuns.html#audit'}));
    group('Compartilhamento');const text=el('input');text.placeholder='Busco';text.maxLength=45;text.value=prefs.intro23||'';text.onchange=()=>{prefs.intro23=text.value.trim();save()};d.append(note('Início da legenda das cartas procuradas'),text);
    Atelier.tools(d);Next32.tools(d);group('Backup e recuperação');d.append(button('Verificar dados e recuperar cópias',safety),button('Arquivos e expansões',()=>{d.close();if(shelf)$('backupMenu').click();else location.href='meus-albuns.html#backup'}));
-   group('Sobre');d.append(button('Verificar atualizações',()=>window.AndroidAlbum?.checkUpdates63?.()),button('Histórico de versões',()=>window.AndroidAlbum?.releases63?.()));d.append(note('Pokeapp 6.12.4 · Stack · Dados locais neste aparelho. As estimativas não são cotações em tempo real.'))
+   group('Sobre');d.append(button('Verificar atualizações',()=>window.AndroidAlbum?.checkUpdates63?.()),button('Histórico de versões',()=>window.AndroidAlbum?.releases63?.()));d.append(note('Pokeapp 7.0.0 · Stack · Dados locais neste aparelho. As estimativas não são cotações em tempo real.'))
  }
  function audit(){
    const d=sheet('Cobertura do catálogo'),list=[...catalogRows.keys()].map(catalogueCard),matched=c=>LigaLinks.linkFor(c).href.includes('cards%2Fcard');
