@@ -20,6 +20,72 @@ const StackShare=(()=>{
   const wanted=new Set(Hub.progress().wanted);
   return cards.every(c=>wanted.has(c.key||Hub.key(c.id)||c.id))?1:0
  }
+ function drawDeck(ctx,w,h,images,cards,deck,color,showName){
+  function label(value,x,y,{size=28,ink='#f3f6fa',weight=550,max=w,align='left'}={}){
+   ctx.fillStyle=ink;ctx.textAlign=align;ctx.textBaseline='middle';
+   ctx.font=weight+' '+size+'px Inter42,sans-serif';
+   const glyphs=Array.from(value);
+   while(ctx.measureText(value).width>max&&glyphs.length>1){
+    glyphs.pop();value=glyphs.join('')+'…';
+   }
+   ctx.fillText(value,x,y)
+  }
+  function round(x,y,width,height,radius){
+   ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect(x,y,width,height,radius);else ctx.rect(x,y,width,height)
+  }
+  const margin=52,header=143,footer=80,gap=22,pillGap=9,pillHeight=38;
+  Hub.drawBrand(ctx,margin,47,49);
+  label('Cartas que faltam',margin+70,57,{size:38,ink:color,weight:700,max:w-2*margin-70});
+  if(deck.deckName)label(deck.deckName,margin+71,101,{ink:'#c4cad5',max:w-2*margin-71});
+  ctx.fillStyle='#ffffff24';ctx.fillRect(margin,header-12,w-2*margin,1);
+  const single=cards.length===1&&showName;
+  const gridHeight=h-header-footer-(single?58:0);
+  let columns=1,cardHeight=0;
+  for(let candidate=1;candidate<=Math.min(5,cards.length);candidate++){
+   const rowCount=Math.ceil(cards.length/candidate);
+   const widthLimit=(w-2*margin-(candidate-1)*gap)/candidate/.717;
+   const heightLimit=(gridHeight-(rowCount-1)*gap)/rowCount-pillHeight-pillGap;
+   const candidateHeight=Math.min(widthLimit,heightLimit,570);
+   if(candidateHeight>cardHeight){cardHeight=candidateHeight;columns=candidate}
+  }
+  const rows=Math.ceil(cards.length/columns),cardWidth=cardHeight*.717;
+  const cellHeight=cardHeight+pillGap+pillHeight;
+  const gridTop=header+(gridHeight-rows*cellHeight-(rows-1)*gap)/2;
+  images.forEach((image,index)=>{
+   const row=Math.floor(index/columns);
+   const rowSize=Math.min(columns,cards.length-row*columns);
+   const center=(w-rowSize*cardWidth-(rowSize-1)*gap)/2+(index%columns)*(cardWidth+gap)+cardWidth/2;
+   const y=gridTop+row*(cellHeight+gap);
+   const width=image?.naturalWidth||717,height=image?.naturalHeight||1000;
+   const scale=Math.min(cardWidth/width,cardHeight/height);
+   const imageWidth=width*scale,imageHeight=height*scale;
+   const x=center-imageWidth/2,imageTop=y+(cardHeight-imageHeight)/2;
+   ctx.save();
+   round(x,imageTop,imageWidth,imageHeight,Math.min(13,imageWidth*.04));
+   ctx.shadowColor='#0007';ctx.shadowBlur=19;ctx.shadowOffsetY=8;
+   ctx.fillStyle='#1b202b';ctx.fill();
+   ctx.shadowColor='transparent';ctx.clip();
+   if(image)ctx.drawImage(image,x,imageTop,imageWidth,imageHeight);
+   else{
+    label(cards[index].name,center,y+cardHeight*.43,{align:'center',size:24,max:cardWidth-20});
+    label(cards[index].number||'',center,y+cardHeight*.53,{align:'center',size:22,max:cardWidth-20});
+    label('Sem foto',center,y+cardHeight*.64,{align:'center',size:19,ink:'#c4cad5',max:cardWidth-20})
+   }
+   ctx.restore();
+   const quantity=cards[index].deckQuantity+'×',pillWidth=Math.max(62,31+quantity.length*16);
+   const pillY=y+cardHeight+pillGap;
+   round(center-pillWidth/2,pillY,pillWidth,pillHeight,pillHeight/2);
+   ctx.fillStyle='#161d29';ctx.fill();ctx.strokeStyle='#ffffff36';ctx.lineWidth=1;ctx.stroke();
+   label(quantity,center,pillY+pillHeight/2,{size:25,weight:750,ink:color,align:'center'});
+  });
+  if(single)label(cards[0].name+' · '+cards[0].number,w/2,h-footer-26,{align:'center',size:28,max:w-2*margin});
+  const copies=cards.reduce((sum,c)=>sum+c.deckQuantity,0);
+  const section=deck.pages>1?' nesta página':'';
+  label(copies+(copies===1?' cópia':' cópias')+' · '+cards.length+(cards.length===1?' edição':' edições')+section,
+   margin,h-38,{size:22,ink:'#b3bdcc',max:w-2*margin-145});
+  if(deck.pages>1)label(deck.page+' / '+deck.pages,w-margin,h-38,{size:22,ink:color,align:'right'});
+ }
  function draw(canvas,images,cards,mode,style,ratio,extra,showName,deck){
   const ctx=canvas.getContext('2d'),n=images.length,one=n===1,first=images[0];
   const raw=!deck&&style==='original';
@@ -41,6 +107,7 @@ const StackShare=(()=>{
    g.addColorStop(0,'#080914b0');g.addColorStop(.38,'#08091422');g.addColorStop(1,'#090a12fa');
    ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
   }
+  if(deck){drawDeck(ctx,w,h,images,cards,deck,color,showName);return}
   const text=(s,x,y,size,ink,weight,max,align='center')=>{
    ctx.fillStyle=ink;ctx.textAlign=align;ctx.textBaseline='middle';
    do{ctx.font=weight+' '+size+'px Inter42,sans-serif';size--}while(size>26&&ctx.measureText(s).width>max);
@@ -52,10 +119,8 @@ const StackShare=(()=>{
   const bottom=raw?16:(caption?177:64)+notes.length*43+(ratio>1.6?95:0);
   if(!raw){
    Hub.drawBrand(ctx,70,mid-28,56);
-   const heading=deck?'Cartas que faltam':label;
-   text(heading,w-70,deck?mid-16:mid,35,color,560,750,'right');
-   if(deck?.deckName)text(deck.deckName,w-70,mid+27,27,'#fafaff',500,790,'right');
-   ctx.save();ctx.translate(w-70-ctx.measureText(heading).width-54,mid-20);ctx.scale(1.65,1.65);
+   text(label,w-70,mid,35,color,560,750,'right');
+   ctx.save();ctx.translate(w-70-ctx.measureText(label).width-54,mid-20);ctx.scale(1.65,1.65);
    ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(new Path2D(path));ctx.restore()
   }
   const gap=raw?14:n>6?20:30,area=h-top-bottom,inside=w-(raw?32:one?126:98);
@@ -81,11 +146,6 @@ const StackShare=(()=>{
     text(cards[i].name,x+iw/2,y+ih*.4,32,'#fafaff',650,iw-18);
     text(cards[i].number||'',x+iw/2,y+ih*.55,27,'#fafaff',500,iw-18);
     text('Sem foto',x+iw/2,y+ih*.7,25,'#cecfdc',450,iw-18)
-   }
-   if(deck){
-    const badge=cards[i].deckQuantity+'×', bw=Math.min(iw-12,Math.max(60,26+badge.length*21));
-    ctx.fillStyle='#10101a';ctx.fillRect(x+6,y+6,bw,47);
-    text(badge,x+6+bw/2,y+30,34,color,750,bw-10)
    }
    ctx.restore()
   });
@@ -166,7 +226,7 @@ const StackShare=(()=>{
    if(!images.length)return;
    if(bad){status.textContent=bad;canvas.hidden=true;return}
    try{
-    draw(canvas,images,current.cards,m,style.value,+format.value,notes,name.checked,deck);
+    draw(canvas,images,current.cards,m,style.value,+format.value,notes,name.checked,deck?{...deck,page:part+1,pages:parts.length}:null);
     canvas.hidden=false;status.textContent=deck&&images.some(i=>!i)?'Sem foto disponível para algumas cartas. Nomes e quantidades foram incluídos.':raw?'Original sem identificação visual.':'';
     timer=setTimeout(()=>{
      if(!active())return;
