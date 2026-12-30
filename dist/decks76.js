@@ -94,35 +94,58 @@
    return false
  }
  function shareDeck(cards,state,deckName){
-   const {main}=panel('Compartilhar deck'),format=el('select');
-   format.setAttribute('aria-label','Formato');
-   format.append(new Option('Liga Pokémon','liga'),new Option('TCG Live','live'));
+   const {d,main,foot}=panel('Compartilhar deck');
+   d.classList.add('shareDeck81');
+   if(deckName)main.append(el('p',deckName,'shareName81'));
    const photoCards=[...state.missing].map(([id,quantity])=>({...catalogueCard(id),deckQuantity:quantity}));
-   const photos=button('Faltantes com fotos',()=>{
-     StackShare.open(photoCards,setCatalogImage,false,{deckName});
-   },'primary76');
+   const imageTitle=el('h3','Imagem dos faltantes');
+   const imageText=note(photoCards.length?total(state.remaining)+' · '+photoCards.length+(photoCards.length===1?' edição':' edições'):'Você já tem todas as cartas.');
+   const photos=button('Ver prévia',()=>StackShare.open(photoCards,setCatalogImage,false,{deckName}),'photoAction81');
    photos.disabled=!photoCards.length;
-   main.append(photos,format);
-   for(const [label,copies] of [['Deck completo',cards],['Cartas que faltam · texto',state.missing],['Cartas que já tenho',state.have]]){
-     const share=button(label,async()=>{
-       if(!await sendList(label,L.format(copies,format.value==='live')))exportList(copies,label)
-     });
-     share.disabled=!copies.size;
-     main.append(share)
+   const imageInfo=el('div');imageInfo.append(imageTitle,imageText);
+   const imageSection=line(imageInfo,photos);
+   imageSection.classList.add('shareImage81');
+
+   const scopes=[
+     {label:'Deck completo',cards},
+     {label:'Cartas que faltam',cards:state.missing},
+     {label:'Cartas que já tenho',cards:state.have}
+   ];
+   const scope=el('select'),format=el('select');
+   for(const [index,item] of scopes.entries()){
+     const option=new Option(item.label,String(index));option.disabled=!item.cards.size;scope.append(option)
    }
-   main.append(button('Copiar ou visualizar lista',()=>exportList(cards)))
- }
- function exportList(map,title='Exportar lista'){
-   const {main,foot}=panel(title),area=el('textarea'),fmt=el('select'),status=note('');
-   fmt.setAttribute('aria-label','Formato');fmt.append(new Option('Liga Pokémon','liga'),new Option('TCG Live','live'));
-   area.readOnly=true;area.rows=12;fmt.onchange=()=>{area.value=L.format(map,fmt.value==='live');status.textContent=''};fmt.onchange();
-   main.append(fmt,area,note('Confira a edição antes de importar em outro serviço. Cartas sem código compatível usam nome e número.'),status);
-   foot.append(button('Copiar lista',async()=>{
+   format.append(new Option('Liga Pokémon','liga'),new Option('TCG Live','live'));
+   const field=(name,select)=>{
+     select.setAttribute("aria-label",name);
+     const label=el('label',undefined,'shareField81');label.append(el('span',name),select);return label
+   };
+   const fields=line(field('Cartas',scope),field('Formato',format));fields.classList.add('shareFields81');
+   const area=el('textarea');area.readOnly=true;area.rows=5;area.setAttribute('aria-label','Prévia da lista em texto');
+   const preview=el('details',undefined,'sharePreview81'),previewTitle=el('summary');
+   preview.append(previewTitle,area);
+   const status=note('');status.setAttribute('role','status');
+   const getScope=()=>scopes[Number(scope.value)];
+   function update(){
+     const selected=getScope();
+     area.value=L.format(selected.cards,format.value==='live');
+     const count=[...selected.cards.values()].reduce((sum,n)=>sum+n,0);
+     previewTitle.textContent='Prévia da lista · '+total(count);
+     status.textContent=''
+   }
+   scope.onchange=format.onchange=update;
+   update();
+   const copy=button('Copiar texto',async()=>{
      try{await navigator.clipboard.writeText(area.value);status.textContent='Lista copiada.'}
-     catch{area.focus();area.select();status.textContent=document.execCommand('copy')?'Lista copiada.':'Selecione e copie o texto.'}
-   },'primary76'),button('Compartilhar lista',async()=>{
-     if(!await sendList(title,area.value))status.textContent='Use Copiar lista para enviar o texto.'
-   }))
+     catch{preview.open=true;area.focus();area.select();status.textContent=document.execCommand('copy')?'Lista copiada.':'Selecione e copie o texto.'}
+   });
+   const share=button('Compartilhar texto',async()=>{
+     if(!await sendList(getScope().label,area.value)){preview.open=true;status.textContent='Use Copiar texto para enviar a lista.'}
+   },'primary76');
+   const textSection=el('section',undefined,'shareText81');
+   textSection.append(el('h3','Lista em texto'),fields,preview);
+   main.append(imageSection,textSection);
+   foot.append(status,line(copy,share))
  }
  const decks=()=>Hub.prefs.decks76||[];
  function persist(next){

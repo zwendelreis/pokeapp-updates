@@ -59,3 +59,29 @@ html#stackRoot#stackRoot.v41.prisma35 body .deck76 .checkCopies77 button:last-ch
 html#stackRoot#stackRoot.v41.prisma35 body :is(.deck76,.shelf76) button.danger78{color:#ff9baf!important;width:auto!important;flex:none}
 html#stackRoot#stackRoot.v41.prisma35 body .deck76 button.danger78[hidden]{display:none!important}
 html#stackRoot#stackRoot.v41.prisma35 body .shelf76 button.shelfDelete78{margin:0 0 0 auto!important;background:transparent!important;border-color:transparent!important}
+
+html#stackRoot#stackRoot.v41.prisma35 body dialog.deck76.shareDeck81[open]{
+ inset:auto 0 0!important;height:auto!important;max-height:calc(100dvh - 24px)!important;
+ border:1px solid var(--hair41)!important;border-radius:22px 22px 0 0!important;
+}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .main76{flex:0 1 auto;padding-block:14px 16px}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .head76{padding-block:12px}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareName81{color:var(--soft41);font-size:13px;line-height:1.45}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareImage81{
+ padding:12px;border:1px solid var(--hair41);background:var(--panel41);border-radius:14px;gap:12px;
+}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareImage81 .note76{margin-bottom:0!important}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 button.photoAction81{
+ width:auto!important;flex:none;background:var(--paper41)!important;color:var(--appTone)!important;
+}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareText81{padding:4px 0 0}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareFields81{margin-top:10px;align-items:stretch;gap:10px}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareField81{display:grid;gap:5px;flex:1;color:var(--soft41);font-size:12px}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareField81:first-child{flex:1.25}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareField81 select{appearance:auto!important;font-size:13px!important;padding:8px!important}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .sharePreview81{margin-top:9px}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .sharePreview81 summary{padding:9px 0;color:var(--appTone);font-size:13px;cursor:pointer}
+html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .sharePreview81 textarea{min-height:104px!important;max-height:28dvh;resize:none!important;font-size:12px!important}
+@media(max-width:340px){
+ html#stackRoot#stackRoot.v41.prisma35 body .shareDeck81 .shareFields81{display:grid;grid-template-columns:1fr}
+}

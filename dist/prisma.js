@@ -38,5 +38,5 @@ const Prisma35=(()=>{
     }
  }
  window.addEventListener('DOMContentLoaded',mount,{once:true});
- return {grid,version:'7.0.4'}
+ return {grid,version:'7.0.5'}
 })();
