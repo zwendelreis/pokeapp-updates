@@ -239,27 +239,81 @@ const Flow=(()=>{
  }
 
  function peek(c,n){
-   const d=sheet(c.name+' · '+c.number),img=new Image(),p=Hub.progress(),v=new Map(p.details).get(c.id);
-   d.id='peek22';img.alt=c.name;current=n;
-   setCatalogImage(img,c).then(ok=>{if(!ok)img.replaceWith(action('Sem imagem disponível · tentar novamente',()=>{d.close();peek(c,n)}))});
+   const d=sheet(c.name+' · '+c.number), img=new Image(), p=Hub.progress();
+   const variants=CatalogEditions.options(c.id);
+   const first=variants.findIndex(v=>v.card.id===c.id);
+   const owned=new Set(p.owned), copies=new Map(p.details);
+   const useCanonical=$('albumName').disabled;
+   d.id='peek22';current=n;
+   const title=d.querySelector('h2'), status=el('p'), imageNote=el('small', '', 'printing-image-note');
+   const select=el('select'), language=el('label', 'Idioma da edição', 'printing-language');
+   const actions=el('div','','secondary412');
+   const liga=el('a', '', 'printing-liga');
+   liga.target='_blank';liga.rel='noopener noreferrer';
+   liga.onclick=event=>{
+     if(window.AndroidAlbum?.openLink){
+       event.preventDefault();
+       window.AndroidAlbum.openLink(liga.href);
+     }
+   };
+   for(const v of variants)select.append(new Option(CatalogEditions.label(v.language)+' · '+v.card.number));
+   select.selectedIndex=Math.max(0,first);
+   language.append(select);language.hidden=variants.length<2;
+   d.append(language,img,status,imageNote,liga,actions);
    const press=fn=>()=>{d.close();fn()};
-   const price=action(CollectionTools.quoteLabel(c),press(()=>n.querySelector('.catalog-card-actions button').click()));
-   d.append(img,el('p',c.collection+(v?'':' · Faltante')),
-    action(v?'Minha carta':'Já tenho',press(()=>editCatalog(c))),
-    action(selections.has(c.id)?'Desmarcar':'Selecionar',press(()=>n.querySelector('input').click())),
-    action(p.wanted.includes(c.id)?'Retirar dos desejos':'Adicionar aos desejos',press(()=>{
-     if(Next32.lock())return;const before=inventory();p.wanted=p.wanted.includes(c.id)?p.wanted.filter(k=>k!==c.id):p.wanted.concat(c.id);
-     if(!Hub.commit(()=>{Hub.put(pk,p);Hub.homeFrom(p)}))return;before()
-    })),price,
-    action('Organizar',()=>Studio.manage(c.id)),action('Compartilhar',press(()=>CollectionTools.openShare([c],setCatalogImage))));
-   Next32.detail(img,c.id);if(!$('albumName').disabled)d.append(action(featured.has(c.id)?'Retirar da capa':'Destacar na capa',press(()=>n.querySelector('[data-cover-card]').click())));
-
-   d.querySelector('p').after(Card412.price(price,price.textContent));
-   const group=el('div','','secondary412');group.append(...d.querySelectorAll(':scope > button:not(.price412)'));d.append(group);
+   let rendition=0, inspectedId;
+   async function draw(){
+     const active=++rendition;
+     img.catalogLoadToken=Symbol();
+     const edition=variants[select.selectedIndex]||{language:'',card:c};
+     const print=edition.card;
+     const id=useCanonical && !owned.has(print.id) ? CatalogEditions.canonicalId(c.id) : print.id;
+     const inventoryCard=catalogueCard(id);
+     const hasCopy=owned.has(id);
+     const lookup=CatalogEditions.ligaFor(edition);
+     title.textContent=print.name+' · '+print.number;
+     const anyCopy=useCanonical ? owned.has(CatalogEditions.ownedId(id, owned)) : hasCopy;
+     status.textContent=[print.collection, print.setCode, anyCopy?'Na coleção':'Faltante'].filter(Boolean).join(' · ');
+     liga.href=lookup.href;liga.textContent=lookup.text;
+     const price=action(CollectionTools.quoteLabel(print),press(()=>CollectionTools.openQuote(print,renderResults)));
+     d.querySelector('.price412')?.remove();
+     if(!edition.searchLiga)status.after(Card412.price(price,price.textContent));
+     actions.replaceChildren(
+       action(copies.has(id)?'Minha carta':'Já tenho',press(()=>editCatalog(inventoryCard,CatalogEditions.inventoryLanguage(edition.language)))),
+       action(selections.has(c.id)?'Desmarcar':'Selecionar',press(()=>n.querySelector('input').click())),
+       action(p.wanted.includes(id)?'Retirar dos desejos':'Adicionar aos desejos',press(()=>{
+         if(Next32.lock())return;const before=inventory();
+         p.wanted=p.wanted.includes(id)?p.wanted.filter(k=>k!==id):p.wanted.concat(id);
+         if(!Hub.commit(()=>{Hub.put(pk,p);Hub.homeFrom(p)}))return;before()
+       })),
+       action('Organizar',()=>Studio.manage(id)),
+       action('Compartilhar',press(()=>CollectionTools.openShare([print.image?print:{...print,image:print.referenceImage}],setCatalogImage)))
+     );
+     if(!useCanonical)actions.append(action(featured.has(c.id)?'Retirar da capa':'Destacar na capa',press(()=>n.querySelector('[data-cover-card]').click())));
+     if(inspectedId!==id || !d.querySelector('.info32')){
+       Next32.detail(img,id);
+       inspectedId=id;
+     }
+     img.alt=print.name;img.hidden=true;imageNote.textContent='';
+     if(print.image && await setCatalogImage(img,print)){
+       if(active!==rendition)return;
+       img.hidden=false;
+       imageNote.textContent=img.dataset.language && img.dataset.language.replace('PT-BR','PT')!==edition.language && edition.language
+         ? 'Imagem de referência · '+CatalogEditions.label(img.dataset.language.replace('PT-BR','PT')) : '';
+     }else if(active===rendition){
+       const reference=print.referenceImage;
+       if(reference && await setCatalogImage(img,{...print,image:reference,imageLanguage:'JA'})){
+         if(active!==rendition)return;
+         img.hidden=false;imageNote.textContent='Imagem de referência · Japonês';
+       }else if(active===rendition) imageNote.textContent='Imagem indisponível';
+     }
+   }
+   select.onchange=draw;
+   draw();
    expand(n.querySelector('.picture'),d);current=n
  }
- function editCatalog(c){if(Next32.lock())return;
-   const d=sheet(c.name+' · '+c.number),p=Hub.progress(),values=new Map(p.details),v=values.get(c.id),form=el('div'),get=Editions.editor(form,v);form.id='editionForm';
+ function editCatalog(c,language){if(Next32.lock())return;
+   const d=sheet(c.name+' · '+c.number),p=Hub.progress(),values=new Map(p.details),v=values.get(c.id),form=el('div'),get=Editions.editor(form,v,language);form.id='editionForm';
    function commit(result){
      const before=inventory();
      if(result){

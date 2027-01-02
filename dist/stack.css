@@ -173,3 +173,29 @@ html#stackRoot#stackRoot body #collectionShare :is(#collectionShareCaption,form[
 html#stackRoot#stackRoot body #collectionShare #collectionShareCaption:focus{border-color:var(--appTone)!important;outline-color:var(--appTone)!important}
 html#stackRoot#stackRoot body #collectionShare #collectionShareCaption{resize:none;caret-color:var(--appTone)}
 html#stackRoot#stackRoot body #collectionShare .editor72 input{accent-color:var(--appTone)}
+
+#peek22 .printing-language {
+ display:grid;
+ gap:4px;
+ width:min(100%,28rem);
+ margin:0 auto 12px;
+}
+#peek22 .printing-language[hidden] {display:none}
+#peek22 .printing-language select {
+ min-height:44px;
+ width:100%;
+ padding:8px;
+ border:1px solid var(--hair41);
+ border-radius:10px;
+ color:var(--fg41);
+ background:var(--panel41);
+}
+#peek22 .printing-liga {
+ display:block;
+ color:var(--appTone);
+ margin:8px 0;
+ text-align:center;
+}
+#peek22 .printing-image-note {display:block;text-align:center}
+#peek22 .printing-image-note:empty {display:none !important}
+#peek22 img[hidden] {display:none !important}

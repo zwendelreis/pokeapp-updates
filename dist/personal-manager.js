@@ -211,8 +211,17 @@ function collectResults(overrides = {}) {
   const exact = speciesByName.get(query);
   const byArtist=new Map();
   if(words.length&&!exact)for(const [key,name] of Object.entries(Atelier.credits()))byArtist.set(key,compact(name));
+  const grouped = byId('albumName').disabled && !selected && !expansion.size;
   const byPrint=Lists76.numbered(query);
-  const literal = index => byPrint?byPrint.has(catalogData.cards[index]):words.every(word => search[index].includes(word)||byArtist.get(catalogData.cards[index][0])?.includes(word));
+  const regional = grouped ? CatalogEditions.regionalMatches(query) : new Set();
+  if (grouped && byPrint) {
+    for (const row of CatalogEditions.collapse([...byPrint])) byPrint.add(row);
+  }
+  const literal = index => {
+    const row = catalogData.cards[index];
+    return regional.has(row) || (byPrint ? byPrint.has(row) :
+      words.every(word => search[index].includes(word) || byArtist.get(row[0])?.includes(word)));
+  };
   let suggestions = [];
   if (!exact && query.length >= 4 && /^[a-z .'-]+$/.test(query) &&
       !search.some((_,index) => literal(index))) {
@@ -244,6 +253,7 @@ function collectResults(overrides = {}) {
     results=[...indexes].sort((a,b)=>a-b).filter(i=>match(catalogData.cards[i],i)).map(i=>catalogData.cards[i])
   }else results=catalogData.cards.filter(match);
   const corrected = automatic && Boolean(replaceWords);
+  if (grouped) results = CatalogEditions.collapse(results);
   return {results,suggestions:corrected?suggestions.slice(0,1):suggestions,corrected,
     familyName:relatives.size ? [...species].map(id=>catalogData.species[id][0]).join(', ') : ''};
 }
@@ -320,6 +330,7 @@ function renderResults() {Studio.filters();
   const pageQuotes=CollectionTools.quoteLookup();
   byId('catalogGrid').replaceChildren(...pageRows().map((row,index)=>{
     const card=catalogueCard(row[0]);
+    const inCollection = byId('albumName').disabled ? CatalogEditions.ownedId(card.id, have) : card.id;
     const item=document.createElement('article');item.className='card';item.dataset.cardId=card.id;
     const label=document.createElement('label');
     const box=document.createElement('input');box.type='checkbox';box.checked=selections.has(card.id);
@@ -332,11 +343,11 @@ function renderResults() {Studio.filters();
         else set.textContent=[card.collection,img.dataset.language && `Imagem ${img.dataset.language}`].filter(Boolean).join(' · ');
       });
     } else picture.textContent=card.name+' · '+card.number;
-    const name=document.createElement('span');name.className='cardName37';name.textContent=(have.has(card.id)?'✓ ':'')+`${card.name} ${card.number}`;
-    if(perPage>=16||catalogLayout.layout==='4x3'){name.setAttribute('aria-label',name.textContent);name.textContent=(have.has(card.id)?'✓ ':'')+card.number}
+    const name=document.createElement('span');name.className='cardName37';name.textContent=(have.has(inCollection)?'✓ ':'')+`${card.name} ${card.number}`;
+    if(perPage>=16||catalogLayout.layout==='4x3'){name.setAttribute('aria-label',name.textContent);name.textContent=(have.has(inCollection)?'✓ ':'')+card.number}
     if(perPage<16&&catalogLayout.layout!=='4x3'){
       const number=document.createElement('small');number.textContent=card.number;number.className='num72';
-      const title=document.createElement('span');title.className='catalogTitle';title.textContent=(have.has(card.id)?'✓ ':'')+card.name;name.replaceChildren(title,number)
+      const title=document.createElement('span');title.className='catalogTitle';title.textContent=(have.has(inCollection)?'✓ ':'')+card.name;name.replaceChildren(title,number)
     }
     const set=document.createElement('p');set.textContent=[card.collection,card.imageLanguage&&`Imagem ${card.imageLanguage}`].filter(Boolean).join(' · ');
     box.addEventListener('change',()=>{
@@ -395,7 +406,7 @@ function renderResults() {Studio.filters();
       picture.onclick=e=>{e.preventDefault();if(selections.size)box.click();else Flow.peek(card,item)};
       picture.tabIndex=0;picture.setAttribute('role','button');picture.setAttribute('aria-label',card.name+' '+card.number);picture.onkeydown=e=>{if(e.key==='Enter')picture.click()};
     }
-    Flow.caption(item,card,copies22.get(card.id),quote.textContent);
+    Flow.caption(item,card,copies22.get(inCollection),quote.textContent);
     if(card.printLanguage==='JA')item.append(Hub.el('small','JP · '+card.setCode,'jp23'));
     label.append(box,picture,name);item.prepend(label,set,actions);return item;
   }));
